@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { translations } from './src/i18n/translations';
-import { guideArticles } from './src/blog/articles';
+import { guideArticles, type GuideArticle } from './src/blog/articles';
 
 // The client and build-time metadata deliberately use the same translations.
 const routes = [
@@ -21,7 +21,7 @@ export function staticRouteMeta(): Plugin {
     async writeBundle(options) {
       if (!options.dir) throw new Error('Static route metadata requires a build output directory.');
       const shell = await readFile(path.join(options.dir, 'index.html'), 'utf8');
-      const pages = [
+      const pages: { route: string; file: string; title: string; description: string; article?: GuideArticle }[] = [
         ...routes.map(([route, key]) => ({
           route, file: route,
           title: translations.it[`meta.${key}.title`],
@@ -29,22 +29,28 @@ export function staticRouteMeta(): Plugin {
         })),
         {
           route: 'blog', file: 'blog',
-          title: 'Guide per host | NextSphere',
-          description: 'Consigli pratici per chi accoglie ospiti in B&B e case vacanza, scritti da un host.',
+          title: 'Blog per host | NextSphere',
+          description: 'Guide pratiche, esperienze e riflessioni sull’ospitalità dal punto di vista di Sam, host e fondatore di NextSphere.',
         },
         ...guideArticles.it.map((article) => ({
           route: `blog/${article.slug}`,
           file: `blog-${article.slug}`,
           title: `${article.title} | NextSphere`,
           description: article.description,
+          article,
         })),
       ];
-      for (const { route, file, title, description } of pages) {
+      for (const { route, file, title, description, article } of pages) {
         const url = `https://www.nextsphere.it/${route}`;
         let html = shell.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`);
         const values: Record<string, string> = {
           description, 'og:title': title, 'og:description': description, 'og:url': url,
           'twitter:title': title, 'twitter:description': description,
+          ...(article ? { 'og:type': 'article' } : {}),
+          ...(article?.cover ? {
+            'og:image': `https://www.nextsphere.it${article.cover.src}`,
+            'twitter:image': `https://www.nextsphere.it${article.cover.src}`,
+          } : {}),
         };
         for (const [name, value] of Object.entries(values)) {
           const pattern = new RegExp(`(<meta\\s+(?:name|property)="${name}"\\s+content=")[^"]*(")`);
@@ -57,6 +63,21 @@ export function staticRouteMeta(): Plugin {
           const type = JSON.parse(json)['@type'];
           return type === 'FAQPage' || type === 'VideoObject' ? '' : tag;
         });
+        if (article) {
+          const schema = {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: article.title,
+            description: article.description,
+            url,
+            author: { '@type': 'Person', name: 'Sam' },
+            publisher: { '@type': 'Organization', name: 'NextSphere' },
+            inLanguage: 'it',
+            ...(article.cover ? { image: `https://www.nextsphere.it${article.cover.src}` } : {}),
+            ...(article.publishedAt ? { datePublished: article.publishedAt, dateModified: article.publishedAt } : {}),
+          };
+          html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>\n</head>`);
+        }
         await writeFile(path.join(options.dir, `${file}.html`), html);
       }
     },

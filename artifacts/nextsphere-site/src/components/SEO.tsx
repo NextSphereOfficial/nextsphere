@@ -7,6 +7,7 @@ interface SEOProps {
   description: string;
   canonical: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
   lang?: string;
   robots?: string;
   /** JSON-LD schema objects to inject alongside standard tags */
@@ -18,6 +19,7 @@ export function SEO({
   description,
   canonical,
   ogImage = `${BASE}/og-image.png`,
+  ogType = 'website',
   lang = 'it',
   robots = 'index, follow',
   schema,
@@ -38,7 +40,7 @@ export function SEO({
       {/* Open Graph */}
       <meta property="og:title"       content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:type"        content="website" />
+      <meta property="og:type"        content={ogType} />
       <meta property="og:url"         content={canonical} />
       <meta property="og:image"       content={ogImage} />
       <meta property="og:locale"      content={locale} />

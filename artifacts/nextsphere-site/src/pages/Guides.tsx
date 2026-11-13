@@ -4,26 +4,32 @@ import { Link } from 'wouter';
 import { SEO } from '../components/SEO';
 import { guideArticles } from '../blog/articles';
 import { useTranslation } from '../hooks/useTranslation';
+import { BlogPhoto, categoryLabel, formatBlogDate, type BlogImage } from '../components/BlogMedia';
+
+type BlogEntry = { category?: 'guide' | 'experience'; publishedAt?: string; cover?: BlogImage };
 
 export default function Guides() {
   const { lang } = useTranslation();
-  const articles = guideArticles[lang];
+  const all = guideArticles[lang];
+  const meta = (a: (typeof all)[number]) => a as typeof a & BlogEntry;
+  const featured = all.find((a) => meta(a).category === 'experience');
+  const articles = all.filter((a) => a !== featured);
   const copy = lang === 'it'
     ? {
         eyebrow: 'Appunti per chi ospita',
         headline: <>Una buona accoglienza<br className="hidden sm:block" /> lascia spazio anche a te.</>,
-        intro: 'Idee pratiche per accompagnare gli ospiti con cura, senza dover essere sempre con il telefono in mano.',
+        intro: 'Guide pratiche, esperienze e riflessioni per chi ospita: dalla vita nelle strutture al confronto con il settore.',
         byline: 'Dal punto di vista di Sam, host e fondatore di NextSphere.',
-        read: 'Leggi la guida',
+        read: 'Leggi l’articolo',
         minutes: 'Una lettura per volta',
         note: 'Pensieri nati tra un arrivo, una domanda e il resto della giornata.',
       }
     : {
         eyebrow: 'Notes for hosts',
         headline: <>Good hospitality<br className="hidden sm:block" /> leaves room for you, too.</>,
-        intro: 'Practical ways to look after your guests without having to keep your phone in your hand all day.',
+        intro: 'Practical guides, experiences and reflections for hosts: from everyday work at your properties to conversations across the sector.',
         byline: 'From Sam, host and founder of NextSphere.',
-        read: 'Read the guide',
+        read: 'Read the article',
         minutes: 'One thoughtful read at a time',
         note: 'Ideas shaped between an arrival, a question and the rest of the day.',
       };
@@ -31,10 +37,10 @@ export default function Guides() {
   return (
     <div className="w-full bg-[#fbfaf7] text-[#191815]">
       <SEO
-        title={lang === 'it' ? 'Guide per host | NextSphere' : 'Guides for hosts | NextSphere'}
+        title={lang === 'it' ? 'Blog per host | NextSphere' : 'Blog for hosts | NextSphere'}
         description={lang === 'it'
-          ? 'Consigli pratici per chi accoglie ospiti in B&B e case vacanza, scritti da un host.'
-          : 'Practical advice for B&B and holiday rental hosts, written by a host.'}
+          ? 'Guide pratiche, esperienze e riflessioni sull’ospitalità dal punto di vista di Sam, host e fondatore di NextSphere.'
+          : 'Practical guides, experiences and reflections on hospitality from Sam, a host and the founder of NextSphere.'}
         canonical="https://www.nextsphere.it/blog"
         lang={lang}
       />
@@ -66,13 +72,59 @@ export default function Guides() {
         </div>
       </section>
 
+      {featured && (() => {
+        const f = meta(featured);
+        return (
+          <section className="px-6 py-16 sm:px-10 sm:py-24 lg:px-12" aria-labelledby="blog-featured-title">
+            <motion.article
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              data-testid={`card-blog-featured-${featured.slug}`}
+              className={`mx-auto grid max-w-6xl gap-10 ${f.cover ? 'md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:items-center md:gap-16' : ''}`}
+            >
+              {f.cover && <BlogPhoto image={f.cover} testId={`img-blog-cover-${featured.slug}`} eager tall />}
+              <div className="max-w-xl">
+                <p className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-['Inter',sans-serif] text-xs font-semibold uppercase tracking-[0.15em] text-[#a08a64]">
+                  <span>{categoryLabel(f.category, lang)}</span>
+                  {f.publishedAt && (
+                    <>
+                      <span aria-hidden="true" className="h-px w-5 bg-[#c9a66b]" />
+                      <time dateTime={f.publishedAt} data-testid={`text-blog-date-${featured.slug}`} className="font-medium normal-case tracking-normal text-[#777168]">
+                        {formatBlogDate(f.publishedAt, lang)}
+                      </time>
+                    </>
+                  )}
+                </p>
+                <h2 id="blog-featured-title" className="font-['Montserrat',sans-serif] text-[1.9rem] font-semibold leading-[1.15] tracking-[-0.04em] sm:text-4xl">
+                  {featured.title}
+                </h2>
+                <p className="mt-6 border-l-2 border-[#c9a66b] pl-5 font-['Inter',sans-serif] text-lg leading-8 text-[#4f4c46]">
+                  {featured.teaser}
+                </p>
+                <p className="mt-5 font-['Inter',sans-serif] text-base leading-7 text-[#625f58]">{featured.description}</p>
+                <Link
+                  href={`/blog/${featured.slug}`}
+                  data-testid={`link-guide-${featured.slug}`}
+                  className="group mt-7 inline-flex min-h-11 items-center gap-2 font-['Inter',sans-serif] text-sm font-semibold text-[#28251f] transition-colors hover:text-[#8c7045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a66b] focus-visible:ring-offset-4"
+                >
+                  {copy.read}
+                  <ArrowRight aria-hidden="true" size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </motion.article>
+          </section>
+        );
+      })()}
+
       <section className="bg-[#f5f2eb] px-6 py-16 sm:px-10 sm:py-24 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 flex flex-col gap-4 border-b border-[#ded8cb] pb-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <span className="mb-4 block h-px w-10 bg-[#c9a66b]" />
               <h2 className="font-['Montserrat',sans-serif] text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
-                {lang === 'it' ? 'Guide dalla vita vera' : 'Guides from real hosting'}
+                {lang === 'it' ? 'Guide pratiche' : 'Practical guides'}
               </h2>
             </div>
             <p className="flex items-center gap-2 font-['Inter',sans-serif] text-sm text-[#777168]">
@@ -95,6 +147,14 @@ export default function Guides() {
                   0{index + 1}
                 </span>
                 <div className="max-w-3xl">
+                  <p className="mb-3 font-['Inter',sans-serif] text-xs font-semibold uppercase tracking-[0.15em] text-[#a08a64]">
+                    {categoryLabel(meta(article).category, lang)}
+                    {meta(article).publishedAt && (
+                      <time dateTime={meta(article).publishedAt} className="ml-3 font-medium normal-case tracking-normal text-[#777168]">
+                        {formatBlogDate(meta(article).publishedAt as string, lang)}
+                      </time>
+                    )}
+                  </p>
                   <p className="mb-3 font-['Inter',sans-serif] text-sm leading-6 text-[#777168]">
                     {article.teaser}
                   </p>

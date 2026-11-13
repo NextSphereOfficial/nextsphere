@@ -44,6 +44,10 @@ from = "/blog"
 to = "/blog.html"
 
 [[services.production.rewrites]]
+from = "/blog/property-days-2026-host-founder"
+to = "/blog-property-days-2026-host-founder.html"
+
+[[services.production.rewrites]]
 from = "/blog/ridurre-domande-ripetitive-ospiti"
 to = "/blog-ridurre-domande-ripetitive-ospiti.html"
 

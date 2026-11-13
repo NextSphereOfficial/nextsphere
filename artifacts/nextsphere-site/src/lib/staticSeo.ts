@@ -9,6 +9,6 @@ export function removeStaticSeo(doc: Document) {
   ).forEach((tag) => tag.remove());
   doc.head.querySelectorAll('script[type="application/ld+json"]').forEach((tag) => {
     const data = JSON.parse(tag.textContent || '{}');
-    if (data['@type'] === 'FAQPage' || data['@type'] === 'VideoObject') tag.remove();
+    if (data['@type'] === 'FAQPage' || data['@type'] === 'VideoObject' || data['@type'] === 'Article') tag.remove();
   });
 }

@@ -1,17 +1,30 @@
 import type { Language } from '../i18n/translations';
+import { propertyDaysArticle } from './propertyDays';
+
+export interface BlogImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
 
 export interface GuideArticle {
   slug: string;
   title: string;
   description: string;
   teaser: string;
+  category?: 'guide' | 'experience';
+  publishedAt?: string;
+  cover?: BlogImage;
   introduction: string[];
-  sections: { heading: string; paragraphs: string[] }[];
+  sections: { heading: string; paragraphs: string[]; image?: BlogImage }[];
   conclusion: string[];
 }
 
 export const guideArticles: Record<Language, GuideArticle[]> = {
   it: [
+    propertyDaysArticle.it,
     {
       slug: 'ridurre-domande-ripetitive-ospiti',
       title: 'Come ridurre le domande ripetitive degli ospiti senza perdere il lato umano',
@@ -87,6 +100,7 @@ export const guideArticles: Record<Language, GuideArticle[]> = {
     },
   ],
   en: [
+    propertyDaysArticle.en,
     {
       slug: 'ridurre-domande-ripetitive-ospiti',
       title: 'How to answer repeat guest questions without losing the human touch',

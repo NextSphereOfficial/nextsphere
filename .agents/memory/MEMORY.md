@@ -14,3 +14,4 @@
 - [Product claims](product-claims.md) — guest-requested host contacts, no invented AI answers, Stripe payments; preserve approved pricing and use only real proof.
 - [React head ownership](react-head-ownership.md) — Helmet on React 19 does not mark native head nodes with data-rh; never remove them from page effects.
 - [Homepage visual direction](homepage-visual-direction.md) — welcoming room imagery, unchanged copy, and the user's preference for the central warm halo.
+- [Editorial photography](editorial-photography.md) — approved event-photo selection, recognizable-person obscuring, and a selective-blur masking caveat.

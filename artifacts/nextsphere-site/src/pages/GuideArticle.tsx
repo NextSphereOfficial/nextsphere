@@ -4,36 +4,41 @@ import { Link, useParams } from 'wouter';
 import { SEO } from '../components/SEO';
 import { guideArticles } from '../blog/articles';
 import { useLanguage } from '../contexts/LanguageContext';
+import { BlogPhoto, absoluteBlogSrc, categoryLabel, formatBlogDate, type BlogImage } from '../components/BlogMedia';
+
+type BlogEntry = { category?: 'guide' | 'experience'; publishedAt?: string; cover?: BlogImage };
+type BlogSection = { image?: BlogImage };
 
 export default function GuideArticle() {
   const { slug } = useParams<{ slug: string }>();
   const { lang } = useLanguage();
   const articles = guideArticles[lang];
   const article = articles.find((entry) => entry.slug === slug);
+  const meta = article as (typeof article & BlogEntry) | undefined;
   const sibling = article ? articles.find((entry) => entry.slug !== article.slug) : undefined;
 
   const labels = lang === 'it'
     ? {
-        back: 'Tutte le guide',
+        back: 'Tutto il blog',
         author: 'Una nota di Sam, host e fondatore',
         start: 'Da dove cominciare',
         closing: 'In breve',
-        next: 'Continua con un’altra guida',
+        next: 'Continua a leggere',
         missingEyebrow: 'Pagina non trovata',
-        missingTitle: 'Questa guida non è disponibile.',
-        missingText: 'Il link potrebbe essere cambiato. Puoi tornare alle guide e scegliere da lì.',
-        return: 'Torna alle guide',
+        missingTitle: 'Questo articolo non è disponibile.',
+        missingText: 'Il link potrebbe essere cambiato. Puoi tornare al blog e scegliere da lì.',
+        return: 'Torna al blog',
       }
     : {
-        back: 'All guides',
+        back: 'All articles',
         author: 'A note from Sam, host and founder',
         start: 'Where to begin',
         closing: 'A final thought',
-        next: 'Continue with another guide',
+        next: 'Keep reading',
         missingEyebrow: 'Page not found',
-        missingTitle: 'This guide is not available.',
-        missingText: 'The link may have changed. Head back to the guides and choose one from there.',
-        return: 'Back to the guides',
+        missingTitle: 'This article is not available.',
+        missingText: 'The link may have changed. Head back to the blog and choose one from there.',
+        return: 'Back to the blog',
       };
 
   if (!article) {
@@ -79,6 +84,8 @@ export default function GuideArticle() {
         description={article.description}
         canonical={`https://www.nextsphere.it/blog/${article.slug}`}
         lang={lang}
+        ogType="article"
+        {...(meta?.cover ? { ogImage: absoluteBlogSrc(meta.cover.src) } : {})}
         schema={{
           '@context': 'https://schema.org',
           '@type': 'Article',
@@ -87,6 +94,9 @@ export default function GuideArticle() {
           url: `https://www.nextsphere.it/blog/${article.slug}`,
           author: { '@type': 'Person', name: 'Sam' },
           publisher: { '@type': 'Organization', name: 'NextSphere' },
+          inLanguage: lang,
+          ...(meta?.cover ? { image: absoluteBlogSrc(meta.cover.src) } : {}),
+          ...(meta?.publishedAt ? { datePublished: meta.publishedAt, dateModified: meta.publishedAt } : {}),
         }}
       />
 
@@ -110,7 +120,17 @@ export default function GuideArticle() {
           >
             <span className="mb-7 block h-px w-12 bg-[#c9a66b]" />
             <p className="mb-4 font-['Inter',sans-serif] text-xs font-semibold uppercase tracking-[0.17em] text-[#756d5f]">
-              {labels.author}
+              {categoryLabel(meta?.category, lang)}
+              <span aria-hidden="true" className="mx-3 inline-block h-px w-5 align-middle bg-[#c9a66b]" />
+              <span className="font-medium normal-case tracking-normal">{labels.author}</span>
+              {meta?.publishedAt && (
+                <>
+                  <span aria-hidden="true" className="mx-2">·</span>
+                  <time dateTime={meta.publishedAt} data-testid="text-blog-date" className="font-medium normal-case tracking-normal">
+                    {formatBlogDate(meta.publishedAt, lang)}
+                  </time>
+                </>
+              )}
             </p>
             <h1 className="max-w-4xl font-['Montserrat',sans-serif] text-[2.35rem] font-semibold leading-[1.13] tracking-[-0.045em] sm:text-5xl md:text-[3.5rem]">
               {article.title}
@@ -121,6 +141,17 @@ export default function GuideArticle() {
           </motion.div>
         </div>
       </header>
+
+      {meta?.cover && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-3xl px-6 pt-12 sm:px-10 sm:pt-16 lg:px-12"
+        >
+          <BlogPhoto image={meta.cover} testId="img-blog-cover" eager tall />
+        </motion.div>
+      )}
 
       <div className="px-6 py-14 sm:px-10 sm:py-20 lg:px-12">
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-16 lg:gap-24">
@@ -178,6 +209,17 @@ export default function GuideArticle() {
                       </p>
                     ))}
                   </div>
+                  {(section as typeof section & BlogSection).image && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.5 }}
+                      className="mt-9 sm:mt-11"
+                    >
+                      <BlogPhoto image={(section as typeof section & BlogSection).image as BlogImage} testId={`img-blog-section-${sectionIndex + 1}`} />
+                    </motion.div>
+                  )}
                 </section>
               ))}
             </div>
@@ -212,7 +254,7 @@ export default function GuideArticle() {
                 data-testid={`link-guide-sibling-${sibling.slug}`}
                 className="group inline-flex min-h-11 shrink-0 items-center gap-2 font-['Inter',sans-serif] text-sm font-semibold text-[#28251f] transition-colors hover:text-[#8c7045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a66b] focus-visible:ring-offset-4"
               >
-                {lang === 'it' ? 'Leggi la guida' : 'Read the guide'}
+                {lang === 'it' ? 'Leggi l’articolo' : 'Read the article'}
                 <ArrowRight aria-hidden="true" size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
