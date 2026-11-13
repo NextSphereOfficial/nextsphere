@@ -5,6 +5,7 @@ import { SEO } from '../components/SEO';
 import { guideArticles } from '../blog/articles';
 import { useLanguage } from '../contexts/LanguageContext';
 import { BlogPhoto, absoluteBlogSrc, categoryLabel, formatBlogDate, type BlogImage } from '../components/BlogMedia';
+import type { Language } from '../i18n/translations';
 
 type BlogEntry = { category?: 'guide' | 'experience'; publishedAt?: string; cover?: BlogImage };
 type BlogSection = { image?: BlogImage };
@@ -12,6 +13,11 @@ type BlogSection = { image?: BlogImage };
 export default function GuideArticle() {
   const { slug } = useParams<{ slug: string }>();
   const { lang } = useLanguage();
+  return <GuideArticleContent lang={lang} slug={slug} />;
+}
+
+/** No browser or language-storage dependencies in the build-time content path. */
+export function GuideArticleContent({ lang, slug, prerender = false }: { lang: Language; slug: string; prerender?: boolean }) {
   const articles = guideArticles[lang];
   const article = articles.find((entry) => entry.slug === slug);
   const meta = article as (typeof article & BlogEntry) | undefined;
@@ -44,13 +50,13 @@ export default function GuideArticle() {
   if (!article) {
     return (
       <div className="w-full bg-[#fbfaf7] text-[#191815]">
-        <SEO
+        {!prerender && <SEO
           title={labels.missingTitle}
           description={labels.missingText}
           canonical="https://www.nextsphere.it/blog"
           lang={lang}
           robots="noindex, follow"
-        />
+        />}
         <section className="mx-auto flex min-h-[65vh] max-w-6xl items-center px-6 py-24 sm:px-10 lg:px-12">
           <div className="max-w-2xl">
             <span className="mb-7 block h-px w-12 bg-[#c9a66b]" />
@@ -79,7 +85,7 @@ export default function GuideArticle() {
 
   return (
     <div className="w-full bg-[#fbfaf7] text-[#191815]">
-      <SEO
+      {!prerender && <SEO
         title={`${article.title} | NextSphere`}
         description={article.description}
         canonical={`https://www.nextsphere.it/blog/${article.slug}`}
@@ -98,7 +104,7 @@ export default function GuideArticle() {
           ...(meta?.cover ? { image: absoluteBlogSrc(meta.cover.src) } : {}),
           ...(meta?.publishedAt ? { datePublished: meta.publishedAt, dateModified: meta.publishedAt } : {}),
         }}
-      />
+      />}
 
       <header className="relative isolate overflow-hidden border-b border-[#e9e5dc]">
         <div aria-hidden="true" className="absolute -right-24 top-20 h-64 w-64 rounded-full border border-[#e9e5dc] sm:right-[7%] sm:top-14 sm:h-[30rem] sm:w-[30rem]" />
@@ -113,7 +119,7 @@ export default function GuideArticle() {
             {labels.back}
           </Link>
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={prerender ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-4xl"
@@ -144,7 +150,7 @@ export default function GuideArticle() {
 
       {meta?.cover && (
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={prerender ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-3xl px-6 pt-12 sm:px-10 sm:pt-16 lg:px-12"
@@ -178,7 +184,7 @@ export default function GuideArticle() {
                 <motion.p
                   key={`intro-${index}`}
                   data-testid={`text-guide-introduction-${index + 1}`}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={prerender ? false : { opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.12) }}
@@ -211,7 +217,7 @@ export default function GuideArticle() {
                   </div>
                   {(section as typeof section & BlogSection).image && (
                     <motion.div
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={prerender ? false : { opacity: 0, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ duration: 0.5 }}

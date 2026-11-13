@@ -9,7 +9,8 @@
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "measure:initial-js": "node scripts/measure-initial-js.mjs",
-    "test:bundle": "node --test src/codeSplitting.test.mjs"
+    "test:bundle": "node --test src/codeSplitting.test.mjs",
+    "test:blog": "node --test src/blog/prerender.test.mjs src/lib/staticSeo.test.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",

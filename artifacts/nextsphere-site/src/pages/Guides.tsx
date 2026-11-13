@@ -5,11 +5,17 @@ import { SEO } from '../components/SEO';
 import { guideArticles } from '../blog/articles';
 import { useTranslation } from '../hooks/useTranslation';
 import { BlogPhoto, categoryLabel, formatBlogDate, type BlogImage } from '../components/BlogMedia';
+import type { Language } from '../i18n/translations';
 
 type BlogEntry = { category?: 'guide' | 'experience'; publishedAt?: string; cover?: BlogImage };
 
 export default function Guides() {
   const { lang } = useTranslation();
+  return <GuidesContent lang={lang} />;
+}
+
+/** Shared by the interactive route and the build-time HTML renderer. */
+export function GuidesContent({ lang, prerender = false }: { lang: Language; prerender?: boolean }) {
   const all = guideArticles[lang];
   const meta = (a: (typeof all)[number]) => a as typeof a & BlogEntry;
   const featured = all.find((a) => meta(a).category === 'experience');
@@ -36,21 +42,21 @@ export default function Guides() {
 
   return (
     <div className="w-full bg-[#fbfaf7] text-[#191815]">
-      <SEO
+      {!prerender && <SEO
         title={lang === 'it' ? 'Blog per host | NextSphere' : 'Blog for hosts | NextSphere'}
         description={lang === 'it'
           ? 'Guide pratiche, esperienze e riflessioni sull’ospitalità dal punto di vista di Sam, host e fondatore di NextSphere.'
           : 'Practical guides, experiences and reflections on hospitality from Sam, a host and the founder of NextSphere.'}
         canonical="https://www.nextsphere.it/blog"
         lang={lang}
-      />
+      />}
 
       <section className="relative isolate overflow-hidden border-b border-[#e9e5dc]">
         <div aria-hidden="true" className="absolute -right-20 top-20 h-64 w-64 rounded-full border border-[#e9e5dc] sm:right-[8%] sm:top-24 sm:h-[27rem] sm:w-[27rem]" />
         <div aria-hidden="true" className="absolute -right-10 top-32 h-48 w-48 rounded-full border border-[#eeeae2] sm:right-[11%] sm:top-32 sm:h-[21rem] sm:w-[21rem]" />
         <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-28 sm:px-10 sm:pb-24 sm:pt-36 lg:px-12 lg:pb-28">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={prerender ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
@@ -77,7 +83,7 @@ export default function Guides() {
         return (
           <section className="px-6 py-16 sm:px-10 sm:py-24 lg:px-12" aria-labelledby="blog-featured-title">
             <motion.article
-              initial={{ opacity: 0, y: 14 }}
+              initial={prerender ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -137,7 +143,7 @@ export default function Guides() {
             {articles.map((article, index) => (
               <motion.article
                 key={article.slug}
-                initial={{ opacity: 0, y: 14 }}
+                initial={prerender ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: index * 0.08 }}

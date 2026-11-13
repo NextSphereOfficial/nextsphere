@@ -5,7 +5,7 @@ import { removeStaticSeo } from './staticSeo.ts';
 
 test('shell cleanup removes page metadata but preserves global schema', () => {
   const metadata = [{ removed: false, remove() { this.removed = true; } }];
-  const schemas = ['FAQPage', 'VideoObject', 'Organization', 'WebSite', 'SoftwareApplication'].map((type) => ({
+  const schemas = ['FAQPage', 'VideoObject', 'Article', 'Organization', 'WebSite', 'SoftwareApplication'].map((type) => ({
     textContent: JSON.stringify({ '@type': type }),
     removed: false,
     remove() { this.removed = true; },
@@ -15,7 +15,7 @@ test('shell cleanup removes page metadata but preserves global schema', () => {
   } } };
   removeStaticSeo(doc);
   assert.ok(metadata[0].removed);
-  assert.deepEqual(schemas.map(({ removed }) => removed), [true, true, false, false, false]);
+  assert.deepEqual(schemas.map(({ removed }) => removed), [true, true, true, false, false, false]);
 });
 
 test('cleanup runs before React mounts, never on a page effect', async () => {

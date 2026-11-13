@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { Plugin } from 'vite';
+import { createServer, type Plugin } from 'vite';
 import { translations } from './src/i18n/translations';
 import { guideArticles, type GuideArticle } from './src/blog/articles';
 
@@ -15,9 +15,15 @@ const routes = [
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function staticRouteMeta(): Plugin {
+  let root: string;
+  let base: string;
   return {
     name: 'nextsphere-static-route-meta',
     apply: 'build',
+    configResolved(config) {
+      root = config.root;
+      base = config.base;
+    },
     async writeBundle(options) {
       if (!options.dir) throw new Error('Static route metadata requires a build output directory.');
       const shell = await readFile(path.join(options.dir, 'index.html'), 'utf8');
@@ -40,7 +46,18 @@ export function staticRouteMeta(): Plugin {
           article,
         })),
       ];
-      for (const { route, file, title, description, article } of pages) {
+      // An isolated Vite module loader compiles the same TSX used by the client,
+      // without starting another HTTP server or loading application plugins.
+      const renderer = await createServer({
+        configFile: false, root, base,
+        server: { middlewareMode: true, watch: null },
+        appType: 'custom',
+        esbuild: { jsx: 'automatic' },
+        optimizeDeps: { noDiscovery: true, include: [] },
+      });
+      try {
+        const { renderBlog } = await renderer.ssrLoadModule('/src/blog/prerender.tsx');
+        for (const { route, file, title, description, article } of pages) {
         const url = `https://www.nextsphere.it/${route}`;
         let html = shell.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`);
         const values: Record<string, string> = {
@@ -78,7 +95,15 @@ export function staticRouteMeta(): Plugin {
           };
           html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>\n</head>`);
         }
+        if (route === 'blog' || article) {
+          if (!html.includes('<div id="root"></div>')) throw new Error('Missing empty app root for blog prerender.');
+          // Use a replacement callback so editorial "$" sequences remain literal.
+          html = html.replace('<div id="root"></div>', () => `<div id="root">${renderBlog(route, base)}</div>`);
+        }
         await writeFile(path.join(options.dir, `${file}.html`), html);
+        }
+      } finally {
+        await renderer.close();
       }
     },
   };
