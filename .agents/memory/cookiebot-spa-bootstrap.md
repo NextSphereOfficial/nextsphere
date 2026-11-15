@@ -38,3 +38,21 @@ collection endpoint HTTP 204 do not establish visibility in GA4 reports.
 **How to apply:** Check a normal non-preview visit with Statistics consent, then
 verify received events in the correct GA4 property. Do not reactivate a duplicate
 base tag solely to clear a diagnostic warning.
+
+## Meta Pixel consent ownership
+
+Keep the Meta Pixel integration in GTM rather than duplicating it in the site's
+HTML. Its consent controller must check Cookiebot marketing approval before any
+Meta script is loaded or any event is sent, handle both saved and newly granted
+consent, and communicate later withdrawal. Initialize and send the initial
+PageView only once per document, including after repeated consent toggles.
+
+**Why:** The user confirmed the direct Cookiebot controller worked in preview:
+the Pixel was absent after a fresh load without marketing approval and became
+available after approval. External GTM configuration is not discoverable from
+the site's source alone. The earlier failure's exact cause was not established.
+
+**How to apply:** A controller may run on All Pages without an additional Google
+consent gate only while its own prior-marketing-consent check remains intact.
+This is not permission to exempt an unconditional Meta loader from consent.
+Do not interpret automatically detected Cookiebot button clicks as subscriptions.
