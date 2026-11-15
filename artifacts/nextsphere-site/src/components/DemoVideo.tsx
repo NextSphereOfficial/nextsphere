@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Play, Pause, RotateCcw, AlertTriangle, Loader2, Maximize, Minimize } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
 import { trackAnalyticsEvent } from '../lib/trackCta';
@@ -15,6 +16,20 @@ const PORTRAIT = typeof __NEXTSPHERE_DEMO_PORTRAIT__ === 'undefined' ? null : __
 const PORTRAIT_EN = typeof __NEXTSPHERE_DEMO_PORTRAIT_EN__ === 'undefined' ? null : __NEXTSPHERE_DEMO_PORTRAIT_EN__;
 type IosVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitExitFullscreen?: () => void };
 type Status = 'loading' | 'playing' | 'paused' | 'ended' | 'error';
+type VideoLanguage = 'it' | 'en';
+
+function selectFilm(language: VideoLanguage, mobile: boolean) {
+  const vertical = language === 'en' ? PORTRAIT_EN : PORTRAIT;
+  const portrait = Boolean(vertical && mobile);
+  return {
+    mobile, portrait, language,
+    src: portrait && vertical ? `${BASE}${vertical.src}`.replace(/\/{2,}/g, '/')
+      : language === 'en' ? `${BASE}media/nextsphere-demo-en.mp4`.replace(/\/{2,}/g, '/') : SRC,
+    poster: portrait
+      ? (vertical?.poster ? `${BASE}${vertical.poster}`.replace(/\/{2,}/g, '/') : undefined)
+      : language === 'en' ? `${BASE}media/nextsphere-demo-en-poster.jpg`.replace(/\/{2,}/g, '/') : POSTER,
+  };
+}
 
 function trackVideo(event: DemoVideoEvent, properties: DemoVideoProperties) {
   return trackAnalyticsEvent(event, properties, `${event}_${properties.mode}_${properties.watch}`);
@@ -25,23 +40,10 @@ export default function DemoVideo({ watchSession }: { watchSession: DemoWatchSes
   const { t, lang } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
-  // Capture language and format once per opening, never swapping a playing source.
-  // A missing portrait falls back only to the same language's landscape film.
-  const [{ portrait, src, poster, language }] = useState(() => {
-    const language = lang === 'en' ? 'en' : 'it';
-    const vertical = language === 'en' ? PORTRAIT_EN : PORTRAIT;
-    const portrait = Boolean(vertical && window.matchMedia('(max-width: 639px)').matches);
-    const landscapeSrc = language === 'en' ? `${BASE}media/nextsphere-demo-en.mp4`.replace(/\/{2,}/g, '/') : SRC;
-    const landscapePoster = language === 'en' ? `${BASE}media/nextsphere-demo-en-poster.jpg`.replace(/\/{2,}/g, '/') : POSTER;
-    return {
-      portrait,
-      language,
-      src: portrait && vertical ? `${BASE}${vertical.src}`.replace(/\/{2,}/g, '/') : landscapeSrc,
-      poster: portrait
-        ? (vertical?.poster ? `${BASE}${vertical.poster}`.replace(/\/{2,}/g, '/') : undefined)
-        : landscapePoster,
-    };
-  });
+  // Freeze the opening viewport, but allow explicit language changes.
+  // Missing portrait assets fall back only to the selected language's landscape.
+  const [{ portrait, src, poster, language, mobile }, setFilm] = useState(() =>
+    selectFilm(lang === 'en' ? 'en' : 'it', window.matchMedia('(max-width: 639px)').matches));
   const [status, setStatus] = useState<Status>('loading');
   const [fullscreen, setFullscreen] = useState(false);
   const [canFullscreen, setCanFullscreen] = useState(false);
@@ -113,7 +115,7 @@ export default function DemoVideo({ watchSession }: { watchSession: DemoWatchSes
       v?.removeEventListener('webkitbeginfullscreen', nativeEnter);
       v?.removeEventListener('webkitendfullscreen', nativeExit);
     };
-  }, [fullscreenTarget]);
+  }, [fullscreenTarget, src]);
 
   const toggleFullscreen = async () => {
     setFullscreenError(false);
@@ -145,8 +147,20 @@ export default function DemoVideo({ watchSession }: { watchSession: DemoWatchSes
     videoRef.current?.load();
     play();
   };
+  const changeLanguage = (next: VideoLanguage) => {
+    if (next === language) return;
+    // Invalidate the old request/run before replacing its element. The new layout
+    // play() must still run inside this click, including on mobile WebKit.
+    pause();
+    watchSession.restart();
+    flushSync(() => {
+      setStatus('loading');
+      setFilm(selectFilm(next, mobile));
+    });
+  };
+  const isCurrent = (v: HTMLVideoElement) => v === videoRef.current;
   const recordPlaying = (v: HTMLVideoElement) => {
-    if (!v.paused && !v.ended && !document.hidden) {
+    if (isCurrent(v) && !v.paused && !v.ended && !document.hidden) {
       watchSession.playing('manual', portrait ? 'portrait' : 'landscape', trackVideo);
     }
   };
@@ -156,17 +170,17 @@ export default function DemoVideo({ watchSession }: { watchSession: DemoWatchSes
   return (
     <div ref={playerRef} className="demo-player flex flex-1 min-h-0 flex-col gap-2 [&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:bg-[#0D0D0D] [&:fullscreen]:p-3">
       <div className="relative flex-1 min-h-0 overflow-hidden rounded-xl bg-black" role="region" aria-label={t('demo.region')}>
-        <video ref={videoRef} className="absolute inset-0 h-full w-full object-contain" src={src} poster={poster}
+        <video key={src} ref={videoRef} className="absolute inset-0 h-full w-full object-contain" src={src} poster={poster}
           muted playsInline preload="metadata" data-format={portrait ? 'portrait' : 'landscape'} lang={language} data-language={language}
           aria-describedby="demo-transcript" data-testid="demo-video"
-          onWaiting={() => setStatus(s => s === 'error' || s === 'paused' ? s : 'loading')}
-          onPlay={() => setStatus('loading')}
-          onPlaying={event => { setStatus('playing'); recordPlaying(event.currentTarget); }}
+          onWaiting={event => { if (isCurrent(event.currentTarget)) setStatus(s => s === 'error' || s === 'paused' ? s : 'loading'); }}
+          onPlay={event => { if (isCurrent(event.currentTarget)) setStatus('loading'); }}
+          onPlaying={event => { if (isCurrent(event.currentTarget)) { setStatus('playing'); recordPlaying(event.currentTarget); } }}
           onSeeked={event => recordPlaying(event.currentTarget)}
           onTimeUpdate={event => { if (event.currentTarget.currentTime > 0) recordPlaying(event.currentTarget); }}
-          onPause={() => { if (!videoRef.current?.ended) setStatus('paused'); }}
-          onEnded={event => { setStatus('ended'); if (event.currentTarget.ended) watchSession.ended(trackVideo); }}
-          onError={() => setStatus('error')}
+          onPause={event => { if (isCurrent(event.currentTarget) && !event.currentTarget.ended) setStatus('paused'); }}
+          onEnded={event => { if (isCurrent(event.currentTarget) && event.currentTarget.ended) { setStatus('ended'); watchSession.ended(trackVideo); } }}
+          onError={event => { if (isCurrent(event.currentTarget)) setStatus('error'); }}
         />
         {status === 'loading' && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none" role="status">
@@ -184,7 +198,7 @@ export default function DemoVideo({ watchSession }: { watchSession: DemoWatchSes
           </div>
         )}
       </div>
-      <div className="flex shrink-0 items-center justify-between gap-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <button type="button" onClick={toggle} disabled={status === 'error'} aria-pressed={playing}
             aria-label={playing ? t('demo.pause') : t('demo.play')} title={playing ? t('demo.pause') : t('demo.play')}
@@ -202,8 +216,18 @@ export default function DemoVideo({ watchSession }: { watchSession: DemoWatchSes
             {fullscreen ? <Minimize size={18} aria-hidden /> : <Maximize size={18} aria-hidden />}
           </button>}
         </div>
-        <p className="text-right text-[11px] text-gray-400">{t('demo.langNote')}</p>
+        <div role="group" aria-label={t('demo.language')} className="flex items-center gap-1">
+          <button type="button" lang="it" aria-label={t('demo.language.it')} aria-pressed={language === 'it'}
+            onClick={() => changeLanguage('it')} data-testid="demo-language-it"
+            className={`${btn} ${language === 'it' ? 'bg-primary text-primary-foreground' : 'border border-white/10 bg-white/5 hover:bg-white/10'}`}>IT</button>
+          <button type="button" lang="en" aria-label={t('demo.language.en')} aria-pressed={language === 'en'}
+            onClick={() => changeLanguage('en')} data-testid="demo-language-en"
+            className={`${btn} ${language === 'en' ? 'bg-primary text-primary-foreground' : 'border border-white/10 bg-white/5 hover:bg-white/10'}`}>EN</button>
+        </div>
       </div>
+      <p role="status" data-testid="demo-language-note" className="shrink-0 text-[11px] text-gray-400">
+        {t(language === 'en' ? 'demo.langNote.en' : 'demo.langNote.it')}
+      </p>
       {fullscreenError && <p role="status" className="shrink-0 text-xs text-gray-400">{t('demo.fullscreenError')}</p>}
     </div>
   );

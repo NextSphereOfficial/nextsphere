@@ -121,6 +121,7 @@ function makeHarness({
   let playerFullscreenRequests = 0;
   const videoListeners = new Map();
 
+  function createVideo() {
   const video = {
     attributes: new Map(),
     currentTime: 12,
@@ -194,6 +195,10 @@ function makeHarness({
       },
     });
   }
+  return video;
+  }
+  let video = createVideo();
+  let videoKey;
 
   class FakeIntersectionObserver {
     constructor(callback, options) {
@@ -395,6 +400,7 @@ function makeHarness({
     module,
     require(specifier) {
       if (specifier === 'react') return hooksApi;
+      if (specifier === 'react-dom') return { flushSync(callback) { callback(); render(); } };
       if (specifier === 'lucide-react') {
         return { Play: icon, Pause: icon, RotateCcw: icon, AlertTriangle: icon, Loader2: icon,
           Clock: icon, MessageCircle: icon, SlidersHorizontal: icon, Maximize: icon, Minimize: icon };
@@ -437,6 +443,11 @@ function makeHarness({
     const playerNode = findNode(tree, (node) => node.type === 'div' && node.props.className?.includes('demo-player'));
     const videoNode = findNode(tree, (node) => node.type === 'video');
     assert.ok(playerNode && videoNode, 'expected mounted player and video in DemoVideo output');
+    if (videoKey !== undefined && videoKey !== videoNode.props.key) {
+      video = createVideo();
+      video.currentTime = 0;
+    }
+    videoKey = videoNode.props.key;
     playerNode.props.ref.current = player;
     videoNode.props.ref.current = video;
     videoProps = videoNode.props;
@@ -455,7 +466,7 @@ function makeHarness({
         slot.cleanup = pending.effect();
       }
     };
-    userActivation = activationRequired && activationOnMount && !hasRendered;
+    userActivation = userActivation || (activationRequired && activationOnMount && !hasRendered);
     runEffects(layoutEffectsToRun, 'layout');
     userActivation = false;
     runEffects(effectsToRun, 'passive');
@@ -493,6 +504,11 @@ function makeHarness({
     dispatchVideo,
     clickOverlayCta: overlayCtaHandler,
     findByTestId,
+    click(testId) {
+      userActivation = true;
+      try { findByTestId(testId).props.onClick(); }
+      finally { userActivation = false; }
+    },
     findNode(predicate) {
       return findNode(tree, predicate);
     },
@@ -851,7 +867,7 @@ const portraitMetadata = {
   harness.render();
   await harness.findByTestId('demo-fullscreen').props.onClick();
   harness.render();
-  const notice = harness.findNode((node) => node.type === 'p' && node.props.role === 'status');
+  const notice = harness.findNode((node) => node.type === 'p' && node.props.role === 'status' && node.props.children === 'demo.fullscreenError');
   assert.equal(notice?.props.children, 'demo.fullscreenError', 'rejected fullscreen should show a nonfatal notice');
   assert.ok(harness.findByTestId('demo-toggle'), 'fullscreen rejection should leave the player controls usable');
 }
@@ -880,4 +896,106 @@ for (const viewportWidth of [390, 1440]) {
   harness.unmount();
 }
 
-console.log('DemoVideo lifecycle and bilingual source-selection regression checks passed.');
+const englishPortrait = {
+  src: 'media/nextsphere-demo-vertical-en.mp4',
+  poster: 'media/nextsphere-demo-vertical-en-poster.jpg',
+  width: 1080, height: 1920,
+};
+
+for (const viewportWidth of [320, 1440]) {
+  const harness = makeHarness({
+    viewportWidth, portraitMetadata, portraitMetadataEn: englishPortrait,
+    activationRequired: true, activationOnMount: true,
+  });
+  harness.render();
+  harness.dispatchVideo('onPlaying');
+  const oldVideo = harness.video;
+  const oldHandlers = harness.videoProps;
+  harness.click('demo-language-en');
+  const stem = viewportWidth < 640 ? 'nextsphere-demo-vertical-en' : 'nextsphere-demo-en';
+  assert.equal(harness.videoProps.src, `/media/${stem}.mp4`);
+  assert.equal(harness.videoProps.lang, 'en');
+  assert.equal(harness.videoCount, 1);
+  assert.notEqual(harness.video, oldVideo, 'language changes must replace the media element');
+  assert.equal(oldVideo.paused, true);
+  assert.equal(oldVideo.getAttribute('src'), null, 'old source must be released');
+  assert.equal(harness.video.currentTime, 0);
+  assert.equal(harness.playSnapshots.at(-1).userActivation, true, 'language switch must retain the click activation');
+  assert.equal(harness.playSnapshots.at(-1).phase, 'layout');
+  assert.equal(harness.findByTestId('demo-language-en').props['aria-pressed'], true);
+  assert.equal(harness.findByTestId('demo-language-it').props['aria-pressed'], false);
+  assert.equal(harness.findByTestId('demo-language-note').props.children, 'demo.langNote.en');
+  assert.equal(harness.findByTestId('demo-toggle').props['aria-label'], 'demo.pause', 'controls still use the site translator');
+  assert.equal(harness.analyticsCalls.length, 1, 'switch intent alone must not count a start');
+  oldVideo.ended = true;
+  oldHandlers.onEnded({ currentTarget: oldVideo });
+  oldHandlers.onPlaying({ currentTarget: oldVideo });
+  oldHandlers.onError({ currentTarget: oldVideo });
+  assert.equal(harness.status, 'loading', 'detached media events must not affect the new run');
+  assert.equal(harness.analyticsCalls.length, 1, 'detached events must never fabricate completions');
+  harness.dispatchVideo('onPlaying');
+  assert.equal(harness.analyticsCalls[1].properties.watch, 'replay');
+  const currentVideo = harness.video;
+  harness.click('demo-language-en');
+  assert.equal(harness.video, currentVideo, 'selecting the current language is a no-op');
+  assert.equal(harness.video.playCalls, 1);
+  harness.video.ended = true;
+  harness.dispatchVideo('onEnded');
+  assert.equal(harness.analyticsCalls.filter(call => call.event === 'demo_video_complete').length, 1);
+  harness.click('demo-language-it');
+  assert.equal(harness.videoProps['data-language'], 'it');
+  harness.dispatchVideo('onPlaying');
+  assert.equal(harness.analyticsCalls.at(-1).properties.watch, 'replay');
+  harness.unmount();
+}
+
+{
+  const harness = makeHarness({ pendingPlay: true });
+  harness.render();
+  harness.click('demo-language-en');
+  harness.rejectPendingPlay(new Error('old decoder failed'), 0);
+  await drainPlayPromises();
+  assert.equal(harness.status, 'loading', 'an obsolete rejected play promise must not break the new video');
+  assert.deepEqual(harness.analyticsCalls, []);
+  harness.resolvePendingPlay(1);
+  await drainPlayPromises();
+  harness.video.paused = false;
+  harness.dispatchVideo('onPlaying');
+  assert.equal(harness.analyticsCalls[0].properties.watch, 'initial', 'switching before actual playback is still the initial run');
+  harness.unmount();
+}
+
+{
+  const harness = makeHarness();
+  harness.setAnalyticsConsent(false);
+  harness.render();
+  harness.dispatchVideo('onPlaying');
+  harness.click('demo-language-en');
+  harness.dispatchVideo('onPlaying');
+  harness.video.ended = true;
+  harness.dispatchVideo('onEnded');
+  assert.deepEqual(harness.analyticsCalls, [], 'switching must not bypass denied consent');
+  assert.equal(harness.aggregateCalls.length, 0);
+  harness.setAnalyticsConsent(true);
+  harness.click('demo-language-it');
+  harness.dispatchVideo('onPlaying');
+  harness.setAnalyticsConsent(false);
+  harness.video.ended = true;
+  harness.dispatchVideo('onEnded');
+  assert.equal(harness.analyticsCalls.length, 1, 'revocation must stop completion analytics after a switch');
+  assert.equal(harness.analyticsCalls[0].properties.watch, 'replay');
+  harness.unmount();
+}
+
+{
+  const harness = makeHarness({ viewportWidth: 390, portraitMetadata, portraitMetadataEn: null });
+  harness.render();
+  harness.setViewportWidth(1440);
+  harness.click('demo-language-en');
+  assert.equal(harness.videoProps.src, '/media/nextsphere-demo-en.mp4', 'missing English portrait uses English landscape');
+  harness.click('demo-language-it');
+  assert.equal(harness.videoProps.src, '/media/nextsphere-demo-vertical.mp4', 'switching back retains the opening mobile preference');
+  harness.unmount();
+}
+
+console.log('DemoVideo lifecycle, language switching, consent and bilingual source-selection regression checks passed.');
