@@ -13,11 +13,13 @@ const port = rawPort ? Number(rawPort) : 3000;
 const basePath = process.env.BASE_PATH ?? '/';
 const mediaDir = path.resolve(import.meta.dirname, 'public/media');
 const portraitDemo = findPortraitDemo(mediaDir);
+const portraitDemoEn = findPortraitDemo(mediaDir, 'en');
 
 export default defineConfig({
   base: basePath,
   define: {
     __NEXTSPHERE_DEMO_PORTRAIT__: JSON.stringify(portraitDemo),
+    __NEXTSPHERE_DEMO_PORTRAIT_EN__: JSON.stringify(portraitDemoEn),
   },
   plugins: [
     staticRouteMeta(),
@@ -40,13 +42,13 @@ export default defineConfig({
       configureServer(server) {
         // Isolated video work can merge after the website is already running.
         // Refresh metadata only when a complete export/poster actually changes it.
-        let snapshot = JSON.stringify(portraitDemo);
+        let snapshot = JSON.stringify([portraitDemo, portraitDemoEn]);
         let timer: ReturnType<typeof setTimeout> | undefined;
         const onMedia = (file: string) => {
           if (path.dirname(file) !== mediaDir || !/^nextsphere.*\.(mp4|jpg|png|webp)$/i.test(path.basename(file))) return;
           clearTimeout(timer);
           timer = setTimeout(() => {
-            const next = JSON.stringify(findPortraitDemo(mediaDir));
+            const next = JSON.stringify([findPortraitDemo(mediaDir), findPortraitDemo(mediaDir, 'en')]);
             if (next === snapshot) return;
             snapshot = next;
             void server.restart();

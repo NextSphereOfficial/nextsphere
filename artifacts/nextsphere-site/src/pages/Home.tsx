@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { Link } from 'wouter';
 import { useTranslation } from '../hooks/useTranslation';
 import { SEO } from '../components/SEO';
-import { homeVideoSchema } from '../lib/homeVideoSchema';
+import { homeVideoSchemaForLanguage } from '../lib/homeVideoSchema';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Check, ShieldCheck, Zap, Globe2, ScanLine, Clock, PhoneOff } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -145,7 +145,7 @@ export default function Home() {
         description={t('meta.home.description')}
         canonical="https://www.nextsphere.it/"
         lang={lang}
-        schema={[homeVideoSchema, {
+        schema={[homeVideoSchemaForLanguage(lang), {
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
           mainEntity: [1, 2, 3, 4, 5, 6, 7].map(i => ({

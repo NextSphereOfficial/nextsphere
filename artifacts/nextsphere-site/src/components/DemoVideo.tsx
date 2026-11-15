@@ -10,7 +10,9 @@ const POSTER = `${BASE}media/nextsphere-demo-poster.jpg`.replace(/\/{2,}/g, '/')
 declare const __NEXTSPHERE_DEMO_PORTRAIT__: null | {
   src: string; poster: string | null; width: number; height: number;
 };
+declare const __NEXTSPHERE_DEMO_PORTRAIT_EN__: typeof __NEXTSPHERE_DEMO_PORTRAIT__;
 const PORTRAIT = typeof __NEXTSPHERE_DEMO_PORTRAIT__ === 'undefined' ? null : __NEXTSPHERE_DEMO_PORTRAIT__;
+const PORTRAIT_EN = typeof __NEXTSPHERE_DEMO_PORTRAIT_EN__ === 'undefined' ? null : __NEXTSPHERE_DEMO_PORTRAIT_EN__;
 type IosVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitExitFullscreen?: () => void };
 type Status = 'loading' | 'playing' | 'paused' | 'ended' | 'error';
 
@@ -20,18 +22,31 @@ function trackVideo(event: DemoVideoEvent, properties: DemoVideoProperties) {
 
 /** Mounted only after an explicit demo-open request; never preloads on the home. */
 export default function DemoVideo({ watchSession }: { watchSession: DemoWatchSession }) {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
-  // Freeze the source for this opening, including across orientation changes.
-  const [portrait] = useState(() => Boolean(PORTRAIT && window.matchMedia('(max-width: 639px)').matches));
+  // Capture language and format once per opening, never swapping a playing source.
+  // A missing portrait falls back only to the same language's landscape film.
+  const [{ portrait, src, poster, language }] = useState(() => {
+    const language = lang === 'en' ? 'en' : 'it';
+    const vertical = language === 'en' ? PORTRAIT_EN : PORTRAIT;
+    const portrait = Boolean(vertical && window.matchMedia('(max-width: 639px)').matches);
+    const landscapeSrc = language === 'en' ? `${BASE}media/nextsphere-demo-en.mp4`.replace(/\/{2,}/g, '/') : SRC;
+    const landscapePoster = language === 'en' ? `${BASE}media/nextsphere-demo-en-poster.jpg`.replace(/\/{2,}/g, '/') : POSTER;
+    return {
+      portrait,
+      language,
+      src: portrait && vertical ? `${BASE}${vertical.src}`.replace(/\/{2,}/g, '/') : landscapeSrc,
+      poster: portrait
+        ? (vertical?.poster ? `${BASE}${vertical.poster}`.replace(/\/{2,}/g, '/') : undefined)
+        : landscapePoster,
+    };
+  });
   const [status, setStatus] = useState<Status>('loading');
   const [fullscreen, setFullscreen] = useState(false);
   const [canFullscreen, setCanFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
   const attempt = useRef(0);
-  const src = portrait && PORTRAIT ? `${BASE}${PORTRAIT.src}`.replace(/\/{2,}/g, '/') : SRC;
-  const poster = portrait ? (PORTRAIT?.poster ? `${BASE}${PORTRAIT.poster}`.replace(/\/{2,}/g, '/') : undefined) : POSTER;
   // Fullscreen the entire Radix focus scope, not a subtree with invisible siblings.
   const fullscreenTarget = useCallback(() =>
     (playerRef.current?.closest?.('[role="dialog"]') as HTMLElement | null) ?? playerRef.current, []);
@@ -142,7 +157,7 @@ export default function DemoVideo({ watchSession }: { watchSession: DemoWatchSes
     <div ref={playerRef} className="demo-player flex flex-1 min-h-0 flex-col gap-2 [&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:bg-[#0D0D0D] [&:fullscreen]:p-3">
       <div className="relative flex-1 min-h-0 overflow-hidden rounded-xl bg-black" role="region" aria-label={t('demo.region')}>
         <video ref={videoRef} className="absolute inset-0 h-full w-full object-contain" src={src} poster={poster}
-          muted playsInline preload="metadata" data-format={portrait ? 'portrait' : 'landscape'}
+          muted playsInline preload="metadata" data-format={portrait ? 'portrait' : 'landscape'} lang={language} data-language={language}
           aria-describedby="demo-transcript" data-testid="demo-video"
           onWaiting={() => setStatus(s => s === 'error' || s === 'paused' ? s : 'loading')}
           onPlay={() => setStatus('loading')}

@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "hello": "tsx ./src/hello.ts",
+    "render:demo": "cd .. && node scripts/src/render-nextsphere-demos.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.1.1",
     "@types/node": "catalog:",
     "tsx": "catalog:"
   }

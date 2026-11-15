@@ -88,6 +88,8 @@ const componentOutput = transpile(componentSource.replace(baseDeclaration, "cons
 function makeHarness({
   viewportWidth = 1024,
   portraitMetadata = null,
+  portraitMetadataEn = null,
+  language = 'it',
   fullscreenEnabled = true,
   fullscreenReject = false,
   session = new DemoWatchSession(),
@@ -377,6 +379,7 @@ function makeHarness({
     exports: module.exports,
     IntersectionObserver: FakeIntersectionObserver,
     __NEXTSPHERE_DEMO_PORTRAIT__: portraitMetadata,
+    __NEXTSPHERE_DEMO_PORTRAIT_EN__: portraitMetadataEn,
     jsx: (type, props, ...children) => ({
       type,
       props: children.length
@@ -396,7 +399,7 @@ function makeHarness({
         return { Play: icon, Pause: icon, RotateCcw: icon, AlertTriangle: icon, Loader2: icon,
           Clock: icon, MessageCircle: icon, SlidersHorizontal: icon, Maximize: icon, Minimize: icon };
       }
-      if (specifier === '../hooks/useTranslation') return { useTranslation: () => ({ t: (key) => key }) };
+      if (specifier === '../hooks/useTranslation') return { useTranslation: () => ({ t: (key) => key, lang: language }) };
       if (specifier === '../lib/externalLinks') return { PLATFORM_URL: 'https://example.invalid' };
       if (specifier === '../lib/trackCta') return analyticsModule.exports;
       if (specifier === '../lib/demoWatchSession') return sessionModule.exports;
@@ -527,7 +530,7 @@ function makeHarness({
       return playerFullscreenRequests;
     },
     get portrait() {
-      return hooks.find((hook) => hook?.kind === 'state' && hook.lazy)?.value;
+      return hooks.find((hook) => hook?.kind === 'state' && hook.lazy)?.value.portrait;
     },
     get status() {
       return hooks.find((hook) => hook?.kind === 'state' && hook.initial === 'loading')?.value;
@@ -853,4 +856,28 @@ const portraitMetadata = {
   assert.ok(harness.findByTestId('demo-toggle'), 'fullscreen rejection should leave the player controls usable');
 }
 
-console.log('DemoVideo lifecycle regression checks passed.');
+// Locale selection must never silently send an English visitor to an Italian film.
+for (const viewportWidth of [390, 1440]) {
+  const portraitMetadataEn = {
+    src: 'media/nextsphere-demo-vertical-en.mp4',
+    poster: 'media/nextsphere-demo-vertical-en-poster.jpg',
+    width: 1080, height: 1920,
+  };
+  const harness = makeHarness({ language: 'en', viewportWidth, portraitMetadataEn });
+  harness.render();
+  const stem = viewportWidth < 640 ? 'nextsphere-demo-vertical-en' : 'nextsphere-demo-en';
+  assert.equal(harness.videoProps.src, `/media/${stem}.mp4`);
+  assert.equal(harness.videoProps.poster, `/media/${stem}-poster.jpg`);
+  assert.equal(harness.videoProps['data-language'], 'en');
+  assert.equal(harness.videoProps.lang, 'en');
+  harness.unmount();
+}
+{
+  const harness = makeHarness({ language: 'en', viewportWidth: 390, portraitMetadataEn: null,
+    portraitMetadata: { src: 'media/nextsphere-demo-vertical.mp4', poster: null, width: 1080, height: 1920 } });
+  harness.render();
+  assert.equal(harness.videoProps.src, '/media/nextsphere-demo-en.mp4', 'missing English portrait must use English landscape, never Italian');
+  harness.unmount();
+}
+
+console.log('DemoVideo lifecycle and bilingual source-selection regression checks passed.');

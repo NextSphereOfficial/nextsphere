@@ -35,10 +35,11 @@ export function mp4Dimensions(file: string): { width: number; height: number } |
 }
 
 /** Only enable portrait playback after a real, complete portrait export is present. */
-export function findPortraitDemo(mediaDir: string) {
+export function findPortraitDemo(mediaDir: string, language: 'it' | 'en' = 'it') {
   if (!existsSync(mediaDir)) return null;
   const movies = readdirSync(mediaDir).filter(name =>
-    /^nextsphere.*(?:demo|vertical).*\.mp4$/i.test(name) && !/(?:^|[-_.])en(?:[-_.]|$)/i.test(name),
+    /^nextsphere.*(?:demo|vertical).*\.mp4$/i.test(name)
+    && /(?:^|[-_.])en(?:[-_.]|$)/i.test(name) === (language === 'en'),
   ).sort((a, b) => Number(b.includes('vertical')) - Number(a.includes('vertical')) || a.localeCompare(b));
   for (const name of movies) {
     const dimensions = mp4Dimensions(path.join(mediaDir, name));

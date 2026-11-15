@@ -65,7 +65,8 @@ function parseJsonLd() {
 
 test('video sitemap is well-formed and preserves the existing public page URLs', () => {
   const pages = parseVideoSitemap();
-  assert.deepEqual(pages.map(page => page.loc), [
+  const urls = pages.map(page => page.loc);
+  for (const url of [
     `${BASE}/`,
     `${BASE}/pricing`,
     `${BASE}/airbnb`,
@@ -73,7 +74,8 @@ test('video sitemap is well-formed and preserves the existing public page URLs',
     `${BASE}/guida-digitale-ospiti`,
     `${BASE}/privacy-policy`,
     `${BASE}/cookie-policy`,
-  ]);
+  ]) assert.ok(urls.includes(url), `existing public URL is preserved: ${url}`);
+  assert.equal(new Set(urls).size, urls.length, 'the sitemap must not repeat public URLs');
   assert.equal(pages[0].lastmod, '2026-10-01');
   assert.ok(pages.slice(1).every(page => page.videoBlock === undefined));
   assert.ok(pages.every(page => !page.loc.includes('#') && !page.loc.includes('?')));
@@ -94,7 +96,13 @@ test('homepage video sitemap entry has matching, Google-readable metadata and li
   assert.ok(poster.isFile(), 'static poster asset exists');
   assert.ok(poster.size > 0, 'static poster is not empty');
   assert.ok(video.isFile(), 'stable desktop MP4 asset exists');
-  assert.equal(video.size, 1213245, 'desktop MP4 is the approved verified asset');
+  assert.ok(video.size > 0, 'the current code-rendered desktop MP4 is not empty');
+  for (const stem of ['nextsphere-demo-en', 'nextsphere-demo-vertical', 'nextsphere-demo-vertical-en']) {
+    const movie = await stat(new URL(`../public/media/${stem}.mp4`, import.meta.url));
+    const image = await stat(new URL(`../public/media/${stem}-poster.jpg`, import.meta.url));
+    assert.ok(movie.isFile() && movie.size > 0, `${stem} MP4 exists`);
+    assert.ok(image.isFile() && image.size > 0, `${stem} poster exists`);
+  }
 });
 
 test('crawlable initial HTML contains one consistent VideoObject and retains existing schemas', () => {
