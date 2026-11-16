@@ -28,3 +28,17 @@ mtime_ms = 1790852136974
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:1d6a9426-938d-4a10-a906-9ab88392113a/e82290c6-f273-4d5f-b285-f2145e208f7b/92903272-adc6-4e3a-8546-cbca6eed1347"
 storage_version_token = "1790852182920067"
 content_type = "video/mp4"
+
+[[outputs]]
+id = "HSRY_jDC1S7-TMmRWLB1f"
+uri = "file://generated-artifacts/nextsphere-brochure/NextSphere-Presentazione-Servizio.pdf"
+type = "pdf"
+title = "NextSphere — Presentazione del servizio"
+description = "Dépliant A4 verticale di 4 pagine, con stile e palette del sito: funzionamento, funzioni, prova gratuita e prezzi."
+logical_id = "dec2284c-5457-4d9a-b9e6-30cb6127ffb3"
+content_hash = "sha256:ca3dedf990a49a146fb4fc9491714e522d50036d072c3e02df046414c9a2a44a"
+size = 1440120
+mtime_ms = 1794840425064
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:1d6a9426-938d-4a10-a906-9ab88392113a/dec2284c-5457-4d9a-b9e6-30cb6127ffb3/9da8fb55-e7fc-4643-acde-3c0ddba128f5"
+storage_version_token = "1794840472430888"
+content_type = "application/pdf"

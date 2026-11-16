@@ -17,3 +17,4 @@
 - [Blog static language](blog-static-language.md) — no-JavaScript snapshots stay Italian; English remains interactive until a separate URL strategy is approved.
 - [Homepage visual direction](homepage-visual-direction.md) — welcoming room imagery, unchanged copy, and the user's preference for the central warm halo.
 - [Editorial photography](editorial-photography.md) — approved event-photo selection, recognizable-person obscuring, and a selective-blur masking caveat.
+- [Association context](association-context.md) — NextSphere is registered with ABBAV; membership does not establish an endorsement or commercial partnership.
