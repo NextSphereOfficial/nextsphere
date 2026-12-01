@@ -1,129 +1,40 @@
 /*
- * Cookiebot presentation only. Consent behavior and tag blocking remain owned
- * by Cookiebot; this stylesheet only gives its first mobile prompt a compact,
- * bottom-anchored layout. Expanded preference controls retain their own sizing
- * and scrolling behavior (no height or overflow cap is applied here).
+ * Presentation only, for Cookiebot's real slideup-v2 DOM.
+ * Do not change root display/visibility: Cookiebot must still be able to hide
+ * its banner. Expanded preferences keep their native scrolling and controls.
  */
 @media (max-width: 600px) {
   #CybotCookiebotDialog {
     inset: auto 0 env(safe-area-inset-bottom, 0px) !important;
+    transform: none !important;
     width: 100% !important;
     max-width: none !important;
+    max-height: calc(100dvh - 16px) !important;
     margin: 0 !important;
     border-radius: 16px 16px 0 0 !important;
-    box-sizing: border-box !important;
     box-shadow: 0 -8px 28px rgb(31 28 23 / 16%) !important;
   }
 
-  #CybotCookiebotDialog *,
-  #CybotCookiebotDialog *::before,
-  #CybotCookiebotDialog *::after {
-    box-sizing: border-box !important;
-  }
-
-  /* Compact the informational area without hiding or truncating its copy. */
-  #CybotCookiebotDialog #CybotCookiebotDialogBody {
-    padding: 14px 16px 12px !important;
-  }
-
-  #CybotCookiebotDialog #CybotCookiebotDialogHeader {
-    margin: 0 0 6px !important;
-    padding: 0 !important;
-    font-size: 16px !important;
-    line-height: 1.25 !important;
-  }
-
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyContent {
-    margin: 0 0 12px !important;
-    padding: 0 !important;
-  }
-
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyContentText {
-    margin: 0 !important;
-    font-size: 12px !important;
-    line-height: 1.4 !important;
-  }
-
-  /* Keep the primary choices together in a single, always-visible row. */
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtons,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtons,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtonsWrapper {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: stretch !important;
-    gap: 8px !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtons > *,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtons > *,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtonsWrapper > * {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    min-height: 42px !important;
-    margin: 0 !important;
-    padding: 8px 6px !important;
-    white-space: normal !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-  }
-
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtonDecline,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtonAccept,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtonLevelOptinAllowallSelection,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtonCustomize,
-  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtonCustomize {
-    min-height: 42px !important;
-    margin: 0 !important;
-    padding: 8px 6px !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-  }
-
-  #CybotCookiebotDialog #CybotCookiebotDialogFooter {
-    margin: 0 !important;
-    padding: 8px 16px 12px !important;
-  }
-
-  #CybotCookiebotDialog #CybotCookiebotDialogFooter .CybotCookiebotDialogBodyButton,
-  #CybotCookiebotDialog #CybotCookiebotDialogFooter a {
-    font-size: 11px !important;
-  }
-
   /*
-   * Scope the height limit to the introductory tab, not the full preferences.
-   * These selectors match Cookiebot's actual slideup-v2 markup. Customize opens
-   * the details tab and therefore removes this entire compact-mode rule set.
+   * Compact only the introductory tab. Cookiebot removes its active class
+   * when Customize opens Details, restoring the complete native preferences.
    */
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) {
-    bottom: 0 !important;
+    height: auto !important;
     max-height: 30dvh !important;
-    transform: none !important;
-    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-  }
-
-  /* Only lay out an already-open prompt. Never override Cookiebot hiding it. */
-  #CybotCookiebotDialog.CybotCookiebotDialogActive:not([style*="display: none"]):not([style*="display:none"]):has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) {
-    display: flex !important;
-    flex-direction: column !important;
   }
 
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) .CybotCookiebotDialogContentWrapper {
     display: flex !important;
     flex-direction: column !important;
+    height: auto !important;
+    max-height: 30dvh !important;
     min-height: 0 !important;
-    flex: 1 1 auto !important;
-    max-height: calc(30dvh - env(safe-area-inset-bottom, 0px)) !important;
   }
 
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogHeader {
     flex: 0 0 auto !important;
-    padding: 6px 16px 0 !important;
-    margin: 0 !important;
-    min-height: 0 !important;
+    padding: 6px 16px !important;
   }
 
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogHeader img {
@@ -131,11 +42,7 @@
     width: auto !important;
   }
 
-  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogNav {
-    display: none !important;
-  }
-
-  /* Category switches belong to Customize, not the compact first prompt. */
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogNav,
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyLevelButtons,
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogFooter .CybotCookiebotDialogBodyContentControlsWrapper {
     display: none !important;
@@ -144,11 +51,18 @@
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogTabContent {
     flex: 1 1 auto !important;
     min-height: 0 !important;
-    overflow: hidden !important;
+    overflow: auto !important;
   }
 
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBody {
     padding: 8px 16px !important;
+  }
+
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBody .CybotCookiebotScrollContainer,
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyContent.CybotCookiebotScrollArea {
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
   }
 
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyContentTitle {
@@ -157,59 +71,67 @@
     line-height: 1.3 !important;
   }
 
-  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyContent {
-    margin: 0 !important;
-  }
-
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyContentText {
-    display: -webkit-box !important;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden !important;
     font-size: 11px !important;
     line-height: 1.35 !important;
   }
 
+  /*
+   * Native scrollbar measurements are inline. Reserve the real button row,
+   * rather than allowing its percentage-height/flex wrappers to collapse.
+   */
   #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogFooter {
+    box-sizing: border-box !important;
     flex: 0 0 auto !important;
-    padding: 6px 16px 10px !important;
-    overflow: visible !important;
-    max-height: none !important;
-    min-height: 0 !important;
     height: auto !important;
+    min-height: 58px !important;
+    padding: 6px 16px 10px !important;
   }
 
-  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogFooter .CybotCookiebotScrollArea {
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogFooter .CybotCookiebotScrollArea,
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyButtons,
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyButtonsWrapper {
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 42px !important;
+    max-height: none !important;
+    width: 100% !important;
+    margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
-    max-height: none !important;
-    height: auto !important;
   }
 
-  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBody .CybotCookiebotScrollContainer,
-  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyContent.CybotCookiebotScrollArea {
-    height: auto !important;
-    max-height: none !important;
-    min-height: 0 !important;
-  }
-
-  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogFooter #CybotCookiebotDialogBodyButtons #CybotCookiebotDialogBodyButtonsWrapper {
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyButtons,
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyButtonsWrapper {
     display: flex !important;
     flex-direction: row !important;
+    align-items: stretch !important;
     gap: 6px !important;
-    padding: 0 !important;
-    min-height: 0 !important;
   }
 
-  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogFooter #CybotCookiebotDialogBodyButtonsWrapper .CybotCookiebotDialogBodyButton {
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyButtonsWrapper .CybotCookiebotDialogBodyButton {
+    box-sizing: border-box !important;
     flex: 1 1 0 !important;
     width: auto !important;
     max-width: none !important;
     min-width: 0 !important;
     min-height: 42px !important;
-    padding: 8px 5px !important;
+    padding: 8px 4px !important;
     margin: 0 !important;
     font-size: 11px !important;
+    line-height: 1.2 !important;
     white-space: normal !important;
+  }
+
+  /* Use the existing, native Customize control and its Cookiebot listener. */
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyLevelButtonCustomize {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  #CybotCookiebotDialog:has(#CybotCookiebotDialogNavDeclaration.CybotCookiebotDialogActive) #CybotCookiebotDialogBodyLevelButtonLevelOptinAllowallSelection {
+    display: none !important;
   }
 }

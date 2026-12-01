@@ -70,3 +70,12 @@ render controls that the real service would hide or lay out differently.
 **How to apply:** Keep presentation changes separate from consent ownership and
 report the authorized-domain verification gap explicitly. Do not bypass the
 domain restriction or disable tracking protection to make the preview pass.
+
+For pre-release layout checks, temporarily injecting the proposed stylesheet
+into a testing browser on the authorized public site is useful. Label these
+results provisional and still verify the actual release without injection.
+
+**Why:** This exercises the provider's real runtime measurements and native
+controls without requiring unauthorized preview access or changing public
+Cookiebot settings. It exposed layout failures that a template-only fixture
+could not reliably diagnose.
