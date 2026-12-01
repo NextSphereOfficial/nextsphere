@@ -37,8 +37,18 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const closeCompactMenu = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeCompactMenu);
+    return () => desktop.removeEventListener('change', closeCompactMenu);
   }, []);
 
   // Close mobile menu and dropdown on route change
@@ -72,14 +82,17 @@ export function Navbar() {
         transition={{ duration: 0.45, ease: easing }}
         data-testid="navbar"
       >
-        <div className="relative max-w-7xl mx-auto px-6 flex items-center justify-end min-h-[48px]">
+        <div className="relative max-w-7xl mx-auto px-6 flex items-center justify-end gap-4 xl:gap-6 min-h-[48px]">
 
           {/* ── Logo ── */}
-          <Link href="/" className="mr-auto md:hidden" onClick={() => setMenuOpen(false)}>
+          <Link href="/" className="mr-auto shrink-0 xl:hidden" onClick={() => setMenuOpen(false)}>
             <img src={logoSrc} alt="NextSphere" className="h-10 w-auto object-contain" />
           </Link>
+          {/* Reserve the scrolled logo's space; menu and controls share the
+              remaining row instead of overlapping as independent layers. */}
+          <div className="hidden xl:block w-24 shrink-0" aria-hidden="true" />
           <motion.div
-            className="hidden md:block absolute top-1/2 -translate-y-1/2 z-10"
+            className="hidden xl:block absolute top-1/2 -translate-y-1/2 z-10"
             animate={{ left: scrolled ? 24 : '50%', x: scrolled ? '0%' : '-50%' }}
             transition={{ duration: 0.45, ease: easing }}
           >
@@ -96,7 +109,10 @@ export function Navbar() {
 
           {/* ── Desktop nav links (fade in when scrolled) ── */}
           <motion.div
-            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8"
+            className="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-5 whitespace-nowrap"
+            data-testid="navbar-desktop-links"
+            aria-hidden={!scrolled}
+            inert={!scrolled}
             animate={{
               opacity: scrolled ? 1 : 0,
               y: scrolled ? 0 : -6,
@@ -166,11 +182,11 @@ export function Navbar() {
           </motion.div>
 
           {/* ── Right controls ── */}
-          <div className="flex items-center gap-2 md:gap-3 relative z-10">
+          <div className="flex shrink-0 items-center gap-2 xl:gap-3 relative z-10">
             <button
               type="button"
               onClick={(event) => openSetup('nav', event.currentTarget)}
-              className="hidden min-[361px]:inline-flex md:hidden min-h-10 shrink-0 items-center justify-center rounded-lg bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              className="hidden min-[361px]:inline-flex xl:hidden min-h-10 shrink-0 items-center justify-center rounded-lg bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               data-testid="btn-nav-assisted-mobile"
             >
               {assistedSetupCopy[lang].buttonCompact}
@@ -189,7 +205,7 @@ export function Navbar() {
 
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className={`md:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg transition-colors ${
+              className={`xl:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg transition-colors ${
                 isDarkContext ? 'text-white hover:bg-white/10' : 'text-gray-800 hover:bg-gray-100'
               }`}
               aria-label="Menu"
@@ -203,7 +219,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={(event) => openSetup('nav', event.currentTarget)}
-              className="hidden min-[1100px]:inline-flex min-h-10 items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              className="hidden xl:inline-flex min-h-10 shrink-0 whitespace-nowrap items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               data-testid="btn-nav-assisted-desktop"
             >
               {assistedSetupCopy[lang].button}
@@ -211,7 +227,7 @@ export function Navbar() {
 
             <a
               href={PLATFORM_URL}
-              className={`hidden md:inline-flex items-center justify-center rounded-lg border border-primary/45 bg-transparent px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-primary/10 ${textColor}`}
+              className={`hidden xl:inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-lg border border-primary/45 bg-transparent px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-primary/10 ${textColor}`}
               data-testid="btn-nav-trial"
               onClick={() => trackCta('navbar_desktop')}
             >
@@ -226,7 +242,7 @@ export function Navbar() {
         {menuOpen && (
           <motion.div
             id="mobile-site-menu"
-            className="fixed inset-0 z-40 bg-[#0D0D0D] flex flex-col items-center justify-center gap-2 md:hidden overflow-y-auto py-20"
+            className="fixed inset-0 z-40 bg-[#0D0D0D] flex flex-col items-center justify-center gap-2 xl:hidden overflow-y-auto py-20"
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
