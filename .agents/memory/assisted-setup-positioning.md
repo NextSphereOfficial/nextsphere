@@ -17,3 +17,10 @@ Preserve the existing trial, per-property subscription prices and paid offer.
 Do not invent pilot testimonials, participants, results or available slots.
 Do not treat a contact request or a trial-link click as a completed platform
 registration.
+
+Do not add calendar booking to this contact path.
+
+**Why:** The user chose to skip it because the contact form is already present.
+
+**How to apply:** Keep assisted-setup requests on the existing form rather than
+adding another appointment-booking option.
