@@ -18,13 +18,19 @@ guarantee of inbox placement. Deployment must include the updated API server as
 well as the static frontend; a Vercel frontend-only push does not update the
 separate API service.
 
-## Deferred by the user
+## Guided example chat
 
-- No calendar URL has been provided, so no dead booking option is displayed.
-  Once provided, add an external `noopener noreferrer` link and emit
-  `booking_click` via `trackConversionEvent` on click. Do not embed a scheduler.
-- The interactive example chat is deferred. The existing video remains.
-  The helper supports `demo_chat_question` for the future fixed question buttons.
+The `#demo` section now offers five fixed guest questions for the explicitly
+fictional Casa Rossa, with equivalent Italian/English content and no AI or
+network requests. The video remains available as a secondary option.
+Each accepted question emits `demo_chat_question` through the consent-gated
+helper. After two answers, the setup CTA opens the existing form; selecting a
+question is not a lead. Restart and language changes clear pending responses.
+
+## Excluded and external integrations
+
+- The user chose not to add calendar booking because the contact form already
+  covers this path. Do not add a booking option or embedded scheduler.
 - `app.nextsphere.it` is a separate product/codebase. This workspace contains no
   completed-registration handler. Do not simulate `sign_up` on the website or
   when a user clicks a trial CTA.
