@@ -1,0 +1,33 @@
+.setup-input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #ddd4c7;
+  border-radius: 11px;
+  background: #fffdfa;
+  padding: 10px 12px;
+  color: #29251f;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.setup-input::placeholder {
+  color: #9a9389;
+}
+
+.setup-input:focus {
+  border-color: #b18c5d;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(177 140 93 / 16%);
+}
+
+.assisted-setup-dialog {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 420px) {
+  .assisted-setup-dialog {
+    padding: 18px;
+  }
+}

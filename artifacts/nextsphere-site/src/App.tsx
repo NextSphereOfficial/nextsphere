@@ -9,6 +9,8 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { scrollToPageTop } from './lib/navigation';
+import { AssistedSetupProvider } from './assisted-setup/AssistedSetupContext';
+import { ConversionSignals } from './components/ConversionSignals';
 
 // Keep Home (including DemoOverlay/DemoVideo) eager: the opening tap must
 // synchronously mount the player and request playback, without an import await.
@@ -98,8 +100,11 @@ function App() {
     <LanguageProvider>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <ScrollToTop />
-          <Router />
+          <AssistedSetupProvider>
+            <ConversionSignals />
+            <ScrollToTop />
+            <Router />
+          </AssistedSetupProvider>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

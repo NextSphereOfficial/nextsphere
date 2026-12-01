@@ -18,3 +18,4 @@
 - [Homepage visual direction](homepage-visual-direction.md) — welcoming room imagery, unchanged copy, and the user's preference for the central warm halo.
 - [Editorial photography](editorial-photography.md) — approved event-photo selection, recognizable-person obscuring, and a selective-blur masking caveat.
 - [Association context](association-context.md) — NextSphere is registered with ABBAV; membership does not establish an endorsement or commercial partnership.
+- [Assisted setup positioning](assisted-setup-positioning.md) — Meta visitors need a lower-commitment personal setup path; free setup does not replace the paid subscription.

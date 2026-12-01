@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { ChevronDown, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 import DemoVideo from './DemoVideo';
@@ -7,6 +7,8 @@ import { DemoWatchSession } from '../lib/demoWatchSession';
 import { useTranslation } from '../hooks/useTranslation';
 import { PLATFORM_URL } from '../lib/externalLinks';
 import { trackCta } from '../lib/trackCta';
+import { useAssistedSetup } from '../assisted-setup/AssistedSetupContext';
+import { assistedSetupCopy } from '../assisted-setup/copy';
 
 interface Props {
   open: boolean;
@@ -15,7 +17,8 @@ interface Props {
 }
 
 export default function DemoOverlay({ open, onOpenChange, triggerRef }: Props) {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const { openSetup } = useAssistedSetup();
   const session = useRef(new DemoWatchSession());
   const [showTranscript, setShowTranscript] = useState(false);
 
@@ -73,11 +76,27 @@ export default function DemoOverlay({ open, onOpenChange, triggerRef }: Props) {
               {t('demo.transcript.title')}
               <ChevronDown size={16} aria-hidden className={`transition-transform ${showTranscript ? 'rotate-180' : ''}`} />
             </button>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => {
+                const opener = triggerRef.current ?? undefined;
+                flushSync(() => onOpenChange(false));
+                // Let the video dialog release its focus trap before opening
+                // the form; otherwise its higher overlay covers the new form.
+                window.requestAnimationFrame(() => openSetup('demo_end', opener));
+              }}
+              data-testid="demo-setup-cta"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              {assistedSetupCopy[lang].button}
+            </button>
             <a
               href={PLATFORM_URL}
               onClick={() => trackCta('demo')}
               data-testid="demo-cta"
-              className="inline-flex items-center justify-center min-h-[44px] px-5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:bg-primary/90"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 bg-transparent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               {t('demo.cta')}
             </a>

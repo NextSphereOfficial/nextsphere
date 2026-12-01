@@ -5,6 +5,56 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export type SetupLeadInputUnits = typeof SetupLeadInputUnits[keyof typeof SetupLeadInputUnits];
+
+
+export const SetupLeadInputUnits = {
+  NUMBER_1: '1',
+  '2-5': '2-5',
+  '6-20': '6-20',
+  '20+': '20+',
+} as const;
+
+export type SetupLeadInputLocale = typeof SetupLeadInputLocale[keyof typeof SetupLeadInputLocale];
+
+
+export const SetupLeadInputLocale = {
+  it: 'it',
+  en: 'en',
+} as const;
+
+export interface SetupLeadInput {
+  /**
+     * @minLength 2
+     * @maxLength 150
+     */
+  propertyName: string;
+  /**
+     * A valid email address or telephone number
+     * @minLength 6
+     * @maxLength 254
+     */
+  contact: string;
+  units?: SetupLeadInputUnits;
+  privacyConsent: true;
+  locale: SetupLeadInputLocale;
+  /**
+     * Per-submission idempotency key; not a visitor identifier
+     * @pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+     */
+  requestId: string;
+  /**
+     * Honeypot; must remain empty
+     * @maxLength 0
+     */
+  website?: string;
+}
+
+export interface SetupLeadResult {
+  ok: boolean;
+  messageId?: string;
+}
+
 export interface HealthStatus {
   status: string;
 }

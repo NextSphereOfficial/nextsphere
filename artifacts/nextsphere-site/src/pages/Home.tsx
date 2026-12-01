@@ -9,10 +9,14 @@ import { Check, ShieldCheck, Zap, Globe2, ScanLine, Clock, PhoneOff } from 'luci
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { PLATFORM_URL } from '../lib/externalLinks';
 import { trackAnalyticsEvent, trackCta, trackDemoOpen } from '../lib/trackCta';
+import { hasAnalyticsConsent } from '../lib/analyticsConsent';
 import DemoTeaser from '../components/DemoTeaser';
 import DemoOverlay from '../components/DemoOverlay';
 import { HomePricingOffer } from '../components/PricingOffer';
 import { track } from '@vercel/analytics';
+import { useAssistedSetup } from '../assisted-setup/AssistedSetupContext';
+import { assistedSetupCopy } from '../assisted-setup/copy';
+import PilotProgram from '../assisted-setup/PilotProgram';
 import heroBedroom from '../assets/hero-warm-bedroom.webp';
 import heroBedroomMobile from '../assets/hero-warm-bedroom-mobile.webp';
 
@@ -39,6 +43,7 @@ const staggerGrid = {
 
 export default function Home() {
   const { t, lang } = useTranslation();
+  const { openSetup } = useAssistedSetup();
   const heroRef = useRef<HTMLElement>(null);
   const [demoOpen, setDemoOpen] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -65,7 +70,7 @@ export default function Home() {
     const fired = new Set<string>();
     let demoVisible = false;
     const trackVisibleDemo = () => {
-      if (demoVisible && !fired.has('demo')
+      if (hasAnalyticsConsent() && demoVisible && !fired.has('demo')
         && trackAnalyticsEvent('section_view', { section: 'demo' }, 'demo_section_view')) {
         fired.add('demo');
       }
@@ -83,7 +88,7 @@ export default function Home() {
           }
           if (entry.isIntersecting) {
             const section = sections.find((s) => s.id === entry.target.id);
-            if (section && !fired.has(section.label)) {
+            if (hasAnalyticsConsent() && section && !fired.has(section.label)) {
               fired.add(section.label);
               track('section_view', { section: section.label });
             }
@@ -110,6 +115,7 @@ export default function Home() {
     const fired = new Set<number>();
 
     function onScroll() {
+      if (!hasAnalyticsConsent()) return;
       const scrolled = window.scrollY + window.innerHeight;
       const total = document.documentElement.scrollHeight;
       const pct = (scrolled / total) * 100;
@@ -241,25 +247,38 @@ export default function Home() {
 
             <motion.div
               initial="hidden" animate="visible" variants={fadeUp}
-              className="flex flex-col sm:flex-row gap-4 justify-center"
+              className="flex flex-col sm:flex-row gap-3 justify-center"
             >
-              <a
-                href={PLATFORM_URL}
-                className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-xl hover:bg-primary/90 transition-all hover:scale-[1.02] shadow-[0_0_48px_rgba(222,182,125,0.35)]"
-                data-testid="hero-cta-primary"
-                onClick={() => trackCta('hero_primary')}
-              >
-                {t('hero.cta.primary')}
-              </a>
               <button
                 type="button"
-                className="inline-flex items-center justify-center px-8 py-4 bg-[#241b15]/45 backdrop-blur-sm text-white border border-white/30 text-base font-semibold rounded-xl hover:bg-[#241b15]/60 transition-all"
+                className="inline-flex items-center justify-center px-7 py-4 bg-[#241b15]/45 backdrop-blur-sm text-white border border-white/30 text-base font-semibold rounded-xl hover:bg-[#241b15]/60 transition-all"
                 data-testid="hero-cta-secondary"
                 onClick={(e) => openDemo('hero', e)}
               >
                 {t('hero.cta.demo')}
               </button>
+              <button
+                type="button"
+                className="inline-flex items-center justify-center px-7 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-xl hover:bg-primary/90 transition-all hover:scale-[1.02] shadow-[0_0_48px_rgba(222,182,125,0.35)]"
+                data-testid="hero-cta-assisted-setup"
+                onClick={(event) => openSetup('hero', event.currentTarget)}
+              >
+                {assistedSetupCopy[lang].button}
+              </button>
+              <a
+                href={PLATFORM_URL}
+                className="inline-flex items-center justify-center px-7 py-4 bg-[#241b15]/35 text-white border border-white/35 text-base font-semibold rounded-xl hover:bg-[#241b15]/55 transition-all"
+                data-testid="hero-cta-trial"
+                onClick={() => trackCta('hero_primary')}
+              >
+                {t('hero.cta.primary')}
+              </a>
             </motion.div>
+            <p className="mx-auto mt-4 max-w-2xl text-xs leading-5 text-white/75 [text-shadow:0_1px_12px_rgba(25,18,13,0.8)]">
+              {lang === 'it'
+                ? 'Nessuna carta di credito · 14 giorni di prova · Ti aiuto io a configurare'
+                : 'No credit card · 14-day trial · I’ll help you set it up'}
+            </p>
           </div>
         </motion.div>
 
@@ -269,6 +288,7 @@ export default function Home() {
 
       <DemoTeaser onOpen={(e) => openDemo('teaser', e)} />
       <DemoOverlay open={demoOpen} onOpenChange={setDemoOpen} triggerRef={triggerRef} />
+      <PilotProgram />
 
       {/* ─── 2. HOW IT WORKS ─────────────────────────────────────── */}
       <section id="how-it-works" className="py-32 bg-white">

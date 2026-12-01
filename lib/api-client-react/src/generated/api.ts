@@ -23,7 +23,9 @@ import type {
   ApiError,
   ContactMessageInput,
   ContactMessageResult,
-  HealthStatus
+  HealthStatus,
+  SetupLeadInput,
+  SetupLeadResult
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -130,6 +132,78 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
 
 
 
+
+export const getSubmitSetupLeadUrl = () => {
+
+
+
+
+  return `/api/setup-leads`
+}
+
+/**
+ * Validates a privacy-approved request and sends it to the NextSphere team.
+ * @summary Request free assisted setup
+ */
+export const submitSetupLead = async (setupLeadInput: SetupLeadInput, options?: Parameters<typeof customFetch>[1]): Promise<SetupLeadResult> => {
+
+  return customFetch<SetupLeadResult>(getSubmitSetupLeadUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(setupLeadInput)
+  }
+);}
+
+
+
+
+
+export const getSubmitSetupLeadMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitSetupLead>>, TError,{data: BodyType<SetupLeadInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitSetupLead>>, TError,{data: BodyType<SetupLeadInput>}, TContext> => {
+
+const mutationKey = ['submitSetupLead'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitSetupLead>>, {data: BodyType<SetupLeadInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitSetupLead(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitSetupLeadMutationResult = NonNullable<Awaited<ReturnType<typeof submitSetupLead>>>
+    export type SubmitSetupLeadMutationBody = BodyType<SetupLeadInput>
+    export type SubmitSetupLeadMutationError = ErrorType<ApiError>
+
+    /**
+ * @summary Request free assisted setup
+ */
+export const useSubmitSetupLead = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitSetupLead>>, TError,{data: BodyType<SetupLeadInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof submitSetupLead>>,
+        TError,
+        {data: BodyType<SetupLeadInput>},
+        TContext
+      > => {
+      return useMutation(getSubmitSetupLeadMutationOptions(options));
+    }
 
 export const getSubmitContactMessageUrl = () => {
 

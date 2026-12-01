@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './cookie-mobile.css';
 @plugin "@tailwindcss/typography";
 
 /* ─── Self-hosted fonts ─────────────────────────────────────────────────────

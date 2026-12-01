@@ -1,6 +1,8 @@
 import { useTranslation } from '../hooks/useTranslation';
 import { PLATFORM_URL } from '../lib/externalLinks';
 import { trackCta } from '../lib/trackCta';
+import { useAssistedSetup } from '../assisted-setup/AssistedSetupContext';
+import { assistedSetupCopy } from '../assisted-setup/copy';
 import './pricing-offer.css';
 
 function Price({ centered = false }: { centered?: boolean }) {
@@ -24,16 +26,25 @@ function Price({ centered = false }: { centered?: boolean }) {
 }
 
 function TrialAction({ centered = false }: { centered?: boolean }) {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+  const { openSetup } = useAssistedSetup();
   return (
     <div className={centered ? 'mx-auto mt-6 max-w-sm border-t border-white/10 pt-5' : 'rounded-2xl border border-white/10 bg-white/[.035] p-5 sm:p-6'}>
       {!centered && <p className="text-[12px] font-semibold uppercase tracking-[.12em] text-[#d7bc96]">{t('offer.startCalm')}</p>}
       <p className={centered ? 'mb-4 text-[12px] font-medium text-[#d8bd97]' : 'mt-2 text-[13px] leading-6 text-white/65'}>{t('pricing.badge')}</p>
+      <button
+        type="button"
+        onClick={(event) => openSetup('pricing', event.currentTarget)}
+        data-testid={centered ? 'home-pricing-assisted-setup' : 'pricing-assisted-setup'}
+        className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#deb67d] px-5 py-3 text-center text-[14px] font-semibold text-[#171411] transition-colors hover:bg-[#e7c38e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e7c38e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]"
+      >
+        {assistedSetupCopy[lang].button}
+      </button>
       <a
         href={PLATFORM_URL}
         data-testid={centered ? 'home-pricing-cta' : 'pricing-offer-cta'}
         onClick={() => trackCta('pricing')}
-        className={`offer-cta block w-full rounded-xl bg-[#deb67d] px-5 py-3.5 text-center text-[14px] font-semibold text-[#171411] ${centered ? '' : 'mt-5'}`}
+        className={`offer-cta block min-h-12 w-full rounded-xl border border-white/30 bg-transparent px-5 py-3.5 text-center text-[14px] font-semibold text-white transition-colors hover:bg-white/10 ${centered ? 'mt-2' : 'mt-3'}`}
       >
         {t('pricing.cta')}
       </a>

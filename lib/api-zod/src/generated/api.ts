@@ -18,6 +18,37 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
+ * Validates a privacy-approved request and sends it to the NextSphere team.
+ * @summary Request free assisted setup
+ */
+export const submitSetupLeadBodyPropertyNameMin = 2;
+export const submitSetupLeadBodyPropertyNameMax = 150;
+
+export const submitSetupLeadBodyContactMin = 6;
+export const submitSetupLeadBodyContactMax = 254;
+
+export const submitSetupLeadBodyRequestIdRegExp = new RegExp('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');
+export const submitSetupLeadBodyWebsiteMax = 0;
+
+
+
+export const SubmitSetupLeadBody = zod.object({
+  "propertyName": zod.string().min(submitSetupLeadBodyPropertyNameMin).max(submitSetupLeadBodyPropertyNameMax),
+  "contact": zod.string().min(submitSetupLeadBodyContactMin).max(submitSetupLeadBodyContactMax).describe('A valid email address or telephone number'),
+  "units": zod.enum(['1', '2-5', '6-20', '20+']).optional(),
+  "privacyConsent": zod.literal(true),
+  "locale": zod.enum(['it', 'en']),
+  "requestId": zod.string().regex(submitSetupLeadBodyRequestIdRegExp).describe('Per-submission idempotency key; not a visitor identifier'),
+  "website": zod.string().max(submitSetupLeadBodyWebsiteMax).optional().describe('Honeypot; must remain empty')
+})
+
+export const SubmitSetupLeadResponse = zod.object({
+  "ok": zod.boolean(),
+  "messageId": zod.string().optional()
+})
+
+
+/**
  * Validates and forwards a website contact request to the NextSphere team.
  * @summary Send a contact form message
  */

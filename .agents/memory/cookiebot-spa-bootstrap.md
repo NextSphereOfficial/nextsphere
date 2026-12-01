@@ -56,3 +56,17 @@ the site's source alone. The earlier failure's exact cause was not established.
 consent gate only while its own prior-marketing-consent check remains intact.
 This is not permission to exempt an unconditional Meta loader from consent.
 Do not interpret automatically detected Cookiebot button clicks as subscriptions.
+
+## Banner presentation checks
+
+Verify banner presentation on an authorized origin with Cookiebot's runtime
+active. An isolated copy of the provider's template is not sufficient evidence
+that consent controls fit or that expanded preferences behave correctly.
+
+**Why:** Cookiebot rejects unauthorized preview origins, and its raw templates
+depend on runtime visibility, measurements and classes. A static template can
+render controls that the real service would hide or lay out differently.
+
+**How to apply:** Keep presentation changes separate from consent ownership and
+report the authorized-domain verification gap explicitly. Do not bypass the
+domain restriction or disable tracking protection to make the preview pass.

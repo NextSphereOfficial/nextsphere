@@ -10,3 +10,7 @@ export * from './apiError';
 export * from './contactMessageInput';
 export * from './contactMessageResult';
 export * from './healthStatus';
+export * from './setupLeadInput';
+export * from './setupLeadInputLocale';
+export * from './setupLeadInputUnits';
+export * from './setupLeadResult';

@@ -1,26 +1,22 @@
 import { track } from '@vercel/analytics';
 import { hasAnalyticsConsent } from './analyticsConsent';
+import { ctaPosition, trackConversionEvent } from './conversionEvents';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /**
- * Track a CTA click:
- *  1. Vercel Analytics (client-side)
- *  2. Our own API server (server-side aggregation for the dashboard)
+ * Conversion intent is emitted to GTM only; actual registration is owned by
+ * the separate app, never inferred from a marketing-site click.
  */
 export function trackCta(location: string) {
-  // Demo funnel events all use the same consent gate.
-  if (location === 'demo') {
-    trackAnalyticsEvent('cta_click', { location }, location);
-    return;
-  }
-  try { track('cta_click', { location }); } catch { /* never interrupt navigation */ }
-  aggregate(location);
+  const cta_position = ctaPosition(location);
+  trackConversionEvent('cta_click', { cta_id: 'free_trial', cta_position });
+  trackConversionEvent('trial_click', { cta_position });
 }
 
 /** A demo overlay opening is intent, separate from platform CTAs and playback. */
 export function trackDemoOpen(source: 'hero' | 'teaser'): boolean {
-  return trackAnalyticsEvent('demo_open', { source }, `demo_open_${source}`);
+  return trackConversionEvent('demo_open', { source });
 }
 
 /** Consent is checked for every event, including after mid-playback revocation. */

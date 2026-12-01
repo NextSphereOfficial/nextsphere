@@ -6,6 +6,8 @@ import { PLATFORM_URL } from '../lib/externalLinks';
 import { trackCta } from '../lib/trackCta';
 import { useTranslation } from '../hooks/useTranslation';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAssistedSetup } from '../assisted-setup/AssistedSetupContext';
+import { assistedSetupCopy } from '../assisted-setup/copy';
 import logoLight from '../assets/logo-light.png';
 import logoDark from '../assets/logo-dark.png';
 
@@ -25,6 +27,7 @@ const easing = [0.22, 1, 0.36, 1] as const;
 
 export function Navbar() {
   const { t } = useTranslation();
+  const { openSetup } = useAssistedSetup();
   const { lang, setLang } = useLanguage();
   const [location] = useLocation();
   const [scrolled, setScrolled]       = useState(false);
@@ -163,7 +166,16 @@ export function Navbar() {
           </motion.div>
 
           {/* ── Right controls ── */}
-          <div className="flex items-center gap-4 relative z-10">
+          <div className="flex items-center gap-2 md:gap-3 relative z-10">
+            <button
+              type="button"
+              onClick={(event) => openSetup('nav', event.currentTarget)}
+              className="hidden min-[361px]:inline-flex md:hidden min-h-10 shrink-0 items-center justify-center rounded-lg bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              data-testid="btn-nav-assisted-mobile"
+            >
+              {assistedSetupCopy[lang].buttonCompact}
+            </button>
+
             <button
               onClick={() => setLang(lang === 'it' ? 'en' : 'it')}
               className={`min-h-11 min-w-14 rounded-lg px-1 text-xs font-semibold tracking-wider transition-colors hover:opacity-70 ${textColor}`}
@@ -188,10 +200,19 @@ export function Navbar() {
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
 
+            <button
+              type="button"
+              onClick={(event) => openSetup('nav', event.currentTarget)}
+              className="hidden min-[1100px]:inline-flex min-h-10 items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              data-testid="btn-nav-assisted-desktop"
+            >
+              {assistedSetupCopy[lang].button}
+            </button>
+
             <a
               href={PLATFORM_URL}
-              className="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-[1.02] transition-all shadow-sm"
-              data-testid="btn-nav-cta"
+              className={`hidden md:inline-flex items-center justify-center rounded-lg border border-primary/45 bg-transparent px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-primary/10 ${textColor}`}
+              data-testid="btn-nav-trial"
               onClick={() => trackCta('navbar_desktop')}
             >
               {t('nav.startFreeTrial')}
@@ -281,10 +302,20 @@ export function Navbar() {
               </motion.div>
             </nav>
 
+            <button
+              type="button"
+              onClick={(event) => { setMenuOpen(false); openSetup('nav', event.currentTarget); }}
+              className="mx-6 min-h-12 w-[min(100%-3rem,22rem)] rounded-xl bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-[0_0_40px_rgba(222,182,125,0.3)] transition-colors hover:bg-primary/90"
+              data-testid="btn-mobile-menu-assisted-setup"
+            >
+              {assistedSetupCopy[lang].button}
+            </button>
+
             <motion.a
               href={PLATFORM_URL}
               onClick={() => { setMenuOpen(false); trackCta('navbar_mobile'); }}
-              className="px-8 py-4 bg-primary text-primary-foreground text-base font-semibold rounded-xl hover:bg-primary/90 transition-all shadow-[0_0_40px_rgba(222,182,125,0.3)]"
+              className="mt-2 inline-flex min-h-12 w-[min(100%-3rem,22rem)] items-center justify-center rounded-xl border border-white/30 bg-transparent px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
+              data-testid="btn-mobile-menu-trial"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.42, duration: 0.3, ease: easing }}
