@@ -37,7 +37,7 @@ export const demoChatContent: Record<'it' | 'en', DemoChatLocale> = {
     restart: 'Ricomincia',
     allAsked: 'Hai visto tutte le domande di esempio.',
     ctaLead: 'Lo vuoi per la tua struttura?',
-    ctaBody: 'Lo preparo io con le informazioni della tua casa.',
+    ctaBody: 'Lo prepariamo noi con le informazioni della tua casa.',
     videoLead: 'Preferisci un video?',
     questions: {
       wifi: {
@@ -77,7 +77,7 @@ export const demoChatContent: Record<'it' | 'en', DemoChatLocale> = {
     restart: 'Start over',
     allAsked: 'You’ve seen all the sample questions.',
     ctaLead: 'Want this for your property?',
-    ctaBody: 'I’ll prepare it with your home’s information.',
+    ctaBody: 'We’ll prepare it with your home’s information.',
     videoLead: 'Prefer a video?',
     questions: {
       wifi: {

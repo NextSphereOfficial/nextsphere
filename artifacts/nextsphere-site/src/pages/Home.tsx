@@ -276,8 +276,8 @@ export default function Home() {
             </motion.div>
             <p className="mx-auto mt-4 max-w-2xl text-xs leading-5 text-white/75 [text-shadow:0_1px_12px_rgba(25,18,13,0.8)]">
               {lang === 'it'
-                ? 'Nessuna carta di credito · 14 giorni di prova · Ti aiuto io a configurare'
-                : 'No credit card · 14-day trial · I’ll help you set it up'}
+                ? 'Nessuna carta di credito · 14 giorni di prova · Ti aiutiamo noi a configurare'
+                : 'No credit card · 14-day trial · We’ll help you set it up'}
             </p>
           </div>
         </motion.div>
