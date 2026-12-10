@@ -25,7 +25,7 @@ export default function PilotProgram() {
           data-testid="button-pilot-setup"
           className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#deb67d] px-5 py-3 text-sm font-semibold text-[#201a13] shadow-sm transition-colors hover:bg-[#e7c38e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f6d45] focus-visible:ring-offset-2 md:w-auto md:min-w-[210px]"
         >
-          {copy.button}
+          {copy.buttonPilot}
         </button>
       </div>
     </section>

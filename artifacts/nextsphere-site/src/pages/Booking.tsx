@@ -32,7 +32,7 @@ const bookingSchema = [
     provider: { '@type': 'Organization', name: 'NextSphere', url: 'https://www.nextsphere.it' },
     serviceType: 'Assistente digitale per host Booking.com',
     url: 'https://www.nextsphere.it/booking',
-    description: 'NextSphere gestisce automaticamente le richieste degli ospiti Booking.com tramite QR code, in oltre 30 lingue.',
+    description: 'NextSphere gestisce automaticamente le richieste degli ospiti Booking.com dal QR in casa o dal link nel messaggio di benvenuto, in oltre 30 lingue.',
     areaServed: 'IT',
   },
 ];

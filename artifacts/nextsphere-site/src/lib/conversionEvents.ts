@@ -1,6 +1,13 @@
 import { hasAnalyticsConsent } from './analyticsConsent';
 
-export type CtaPosition = 'hero' | 'pricing' | 'nav' | 'demo_end';
+export type CtaPosition =
+  | 'hero'
+  | 'pricing'
+  | 'nav'
+  | 'demo_end'
+  | 'assisted_setup_section'
+  | 'property_manager'
+  | 'final_banner';
 type ConversionEvent = 'cta_click' | 'demo_open' | 'demo_chat_question' |
   'contact_modal_open' | 'generate_lead' | 'booking_click' | 'trial_click' | 'scroll_50';
 
@@ -43,5 +50,8 @@ export function ctaPosition(location: string): CtaPosition {
   if (/navbar|^nav/.test(location)) return 'nav';
   if (/pricing/.test(location)) return 'pricing';
   if (/demo/.test(location)) return 'demo_end';
+  if (/property_manager/.test(location)) return 'property_manager';
+  if (/assisted_setup/.test(location)) return 'assisted_setup_section';
+  if (/final_banner/.test(location)) return 'final_banner';
   return 'hero';
 }

@@ -42,3 +42,31 @@ mtime_ms = 1794840425064
 storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:1d6a9426-938d-4a10-a906-9ab88392113a/dec2284c-5457-4d9a-b9e6-30cb6127ffb3/9da8fb55-e7fc-4643-acde-3c0ddba128f5"
 storage_version_token = "1794840472430888"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "O9UqCgdWrdBNGeVEVc7ex"
+uri = "file://generated-artifacts/mobile-preview-home.jpg"
+type = "image"
+title = "Anteprima mobile — Hero Notti Tranquille"
+description = "Vista da telefono (390×844) della nuova hero Notti Tranquille con i pulsanti Prova 14 giorni gratis e Diventa una delle 5 strutture pilota."
+logical_id = "89b94a28-5ea2-407a-86d1-7e6ca5b38465"
+content_hash = "sha256:a4fc92fda19c89cbf6670ee4a0ea6af14fdfdd5d1cf130ef9c99a0ea894ec247"
+size = 51925
+mtime_ms = 1796912752112
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:1d6a9426-938d-4a10-a906-9ab88392113a/89b94a28-5ea2-407a-86d1-7e6ca5b38465/17191f0d-2ff9-447d-aaa2-c7013d906729"
+storage_version_token = "1796912767625931"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "WqbX40U-dkkAI4YuSQ07Q"
+uri = "file://generated-artifacts/mobile-preview-pricing.jpg"
+type = "image"
+title = "Anteprima mobile — Prezzo fondatori"
+description = "Vista da telefono (390×844) del nuovo blocco Prezzo fondatori senza prezzo barrato e con il contatore Posti fondatori rimasti: 20 su 20."
+logical_id = "d0d15ea8-9e38-4582-a4b2-cf83b1341585"
+content_hash = "sha256:cdb62a00c623a2b5b0e7e170c9123d79efc7bf21ca4cb63a853f03ee2e466185"
+size = 51595
+mtime_ms = 1796912755248
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:1d6a9426-938d-4a10-a906-9ab88392113a/d0d15ea8-9e38-4582-a4b2-cf83b1341585/6804f059-bd75-4c8d-a4f5-dcb064920819"
+storage_version_token = "1796912768177854"
+content_type = "image/jpeg"

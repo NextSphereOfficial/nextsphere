@@ -32,7 +32,7 @@ const airbnbSchema = [
     provider: { '@type': 'Organization', name: 'NextSphere', url: 'https://www.nextsphere.it' },
     serviceType: 'Assistente digitale per host Airbnb',
     url: 'https://www.nextsphere.it/airbnb',
-    description: 'NextSphere risponde automaticamente alle domande degli ospiti Airbnb tramite QR code, 24/7, in oltre 30 lingue.',
+    description: 'NextSphere risponde automaticamente alle domande degli ospiti Airbnb dal QR in casa o dal link nel messaggio di benvenuto, 24/7, in oltre 30 lingue.',
     areaServed: 'IT',
   },
 ];

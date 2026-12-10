@@ -45,7 +45,7 @@ const guidaSchema = [
     provider: { '@type': 'Organization', name: 'NextSphere', url: 'https://www.nextsphere.it' },
     serviceType: 'Guida digitale interattiva per ospiti di strutture ricettive',
     url: 'https://www.nextsphere.it/guida-digitale-ospiti',
-    description: 'Crea una guida digitale per i tuoi ospiti in 10 minuti. QR code, risposte automatiche su Wi-Fi, check-in, ristoranti e molto altro.',
+    description: 'Crea una guida digitale per i tuoi ospiti in 10 minuti. Accessibile dal QR in casa o dal link nel messaggio di benvenuto: Wi-Fi, check-in, ristoranti e molto altro.',
     areaServed: 'IT',
   },
 ];

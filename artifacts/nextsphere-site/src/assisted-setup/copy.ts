@@ -1,6 +1,7 @@
 export const assistedSetupCopy = {
   it: {
     button: 'Te lo configuriamo noi, gratis',
+    buttonPilot: 'Diventa una delle 5 strutture pilota',
     buttonCompact: 'Setup gratis',
     title: 'Partiamo dalla tua struttura',
     description: 'Lascia un recapito e ti aiutiamo a preparare NextSphere per i tuoi ospiti.',
@@ -33,6 +34,7 @@ export const assistedSetupCopy = {
   },
   en: {
     button: "We'll set it up for you, free",
+    buttonPilot: 'Become one of the 5 pilot properties',
     buttonCompact: 'Free setup',
     title: 'Let’s start with your property',
     description: 'Leave your contact details and we’ll help prepare NextSphere for your guests.',

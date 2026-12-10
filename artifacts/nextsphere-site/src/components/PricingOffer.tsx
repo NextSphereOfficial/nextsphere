@@ -1,26 +1,31 @@
 import { useTranslation } from '../hooks/useTranslation';
-import { PLATFORM_URL } from '../lib/externalLinks';
+import { platformUrlWithCta } from '../lib/externalLinks';
 import { trackCta } from '../lib/trackCta';
 import { useAssistedSetup } from '../assisted-setup/AssistedSetupContext';
 import { assistedSetupCopy } from '../assisted-setup/copy';
+import { FOUNDERS_SPOTS_REMAINING, FOUNDERS_SPOTS_TOTAL } from '../config/offerConfig';
 import './pricing-offer.css';
 
 function Price({ centered = false }: { centered?: boolean }) {
   const { t, lang } = useTranslation();
-  const format = (price: number) => `€${price.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const spotsLabel = lang === 'it'
+    ? `Posti fondatori rimasti: ${FOUNDERS_SPOTS_REMAINING} su ${FOUNDERS_SPOTS_TOTAL}`
+    : `Founder spots left: ${FOUNDERS_SPOTS_REMAINING} of ${FOUNDERS_SPOTS_TOTAL}`;
   return (
     <>
-      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#deb67d]/30 bg-[#deb67d]/[.09] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[.15em] text-[#e4c18f]">
-        {t('offer.limited')}
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#deb67d]/35 bg-[#deb67d]/[.11] px-3.5 py-1.5 text-[11px] font-semibold tracking-[.04em] text-[#f2d6ad]" data-testid="founders-spots-counter">
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#deb67d]" />
+        {spotsLabel}
       </div>
-      {centered && <p className="mb-1 text-[13px] text-white/60">{t('offer.allIncluded')}</p>}
-      <div className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${centered ? 'justify-center' : ''}`}>
-        <del className="text-[16px] text-white/45 decoration-[#deb67d]/75 decoration-1">{format(9.99)}</del>
-        <span className="font-heading text-[57px] font-bold leading-none tracking-[-.06em] text-[#f2d6ad] sm:text-[68px]">{format(6.49)}</span>
-        <span className="pb-1 text-[14px] text-white/60">{t('offer.perProperty')}</span>
-      </div>
-      <p className="mt-2 text-[13px] font-semibold text-[#e5c493]">{t('offer.locked')}*</p>
-      {!centered && <p className="mt-3 max-w-sm text-[12px] leading-5 text-white/65">{t('offer.valueAnchor')}</p>}
+      <h3 className={`font-heading text-[24px] font-bold leading-[1.2] tracking-[-.025em] text-[#f2d6ad] sm:text-[28px] ${centered ? 'mx-auto max-w-md' : 'max-w-md'}`}>
+        {t('offer.founders.title')}
+      </h3>
+      <p className={`mt-3 text-[14px] leading-6 text-white/80 ${centered ? 'mx-auto max-w-md' : 'max-w-md'}`}>
+        {t('offer.founders.subtitle')}
+      </p>
+      <p className={`mt-2 text-[12px] font-medium text-[#e5c493] ${centered ? 'mx-auto max-w-md' : 'max-w-md'}`}>
+        {t('offer.founders.trialNote')}
+      </p>
     </>
   );
 }
@@ -31,23 +36,22 @@ function TrialAction({ centered = false }: { centered?: boolean }) {
   return (
     <div className={centered ? 'mx-auto mt-6 max-w-sm border-t border-white/10 pt-5' : 'rounded-2xl border border-white/10 bg-white/[.035] p-5 sm:p-6'}>
       {!centered && <p className="text-[12px] font-semibold uppercase tracking-[.12em] text-[#d7bc96]">{t('offer.startCalm')}</p>}
-      <p className={centered ? 'mb-4 text-[12px] font-medium text-[#d8bd97]' : 'mt-2 text-[13px] leading-6 text-white/65'}>{t('pricing.badge')}</p>
+      <a
+        href={platformUrlWithCta(centered ? 'home_pricing_prova_14_giorni' : 'pricing_page_prova_14_giorni')}
+        data-testid={centered ? 'home-pricing-cta' : 'pricing-offer-cta'}
+        onClick={() => trackCta('pricing')}
+        className={`offer-cta inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#deb67d] px-5 py-3 text-center text-[14px] font-semibold text-[#171411] transition-colors hover:bg-[#e7c38e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e7c38e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411] ${!centered ? 'mt-3' : ''}`}
+      >
+        {t('pricing.cta')}
+      </a>
       <button
         type="button"
         onClick={(event) => openSetup('pricing', event.currentTarget)}
         data-testid={centered ? 'home-pricing-assisted-setup' : 'pricing-assisted-setup'}
-        className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#deb67d] px-5 py-3 text-center text-[14px] font-semibold text-[#171411] transition-colors hover:bg-[#e7c38e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e7c38e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]"
+        className={`block min-h-12 w-full rounded-xl border border-white/30 bg-transparent px-5 py-3 text-center text-[14px] font-semibold text-white transition-colors hover:bg-white/10 ${centered ? 'mt-2.5' : 'mt-3'}`}
       >
         {assistedSetupCopy[lang].button}
       </button>
-      <a
-        href={PLATFORM_URL}
-        data-testid={centered ? 'home-pricing-cta' : 'pricing-offer-cta'}
-        onClick={() => trackCta('pricing')}
-        className={`offer-cta block min-h-12 w-full rounded-xl border border-white/30 bg-transparent px-5 py-3.5 text-center text-[14px] font-semibold text-white transition-colors hover:bg-white/10 ${centered ? 'mt-2' : 'mt-3'}`}
-      >
-        {t('pricing.cta')}
-      </a>
       {!centered && <p className="mt-3 text-center text-[12px] leading-5 text-white/70">{t('offer.flexible')}</p>}
       <p className="mt-2 text-center text-[11px] leading-5 text-white/55">{t('offer.stripe')}</p>
     </div>

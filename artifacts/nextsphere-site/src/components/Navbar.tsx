@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { PLATFORM_URL } from '../lib/externalLinks';
+import { platformUrlWithCta } from '../lib/externalLinks';
 import { trackCta } from '../lib/trackCta';
 import { useTranslation } from '../hooks/useTranslation';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -226,7 +226,7 @@ export function Navbar() {
             </button>
 
             <a
-              href={PLATFORM_URL}
+              href={platformUrlWithCta('navbar_desktop_prova_14_giorni')}
               className={`hidden xl:inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-lg border border-primary/45 bg-transparent px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-primary/10 ${textColor}`}
               data-testid="btn-nav-trial"
               onClick={() => trackCta('navbar_desktop')}
@@ -328,7 +328,7 @@ export function Navbar() {
             </button>
 
             <motion.a
-              href={PLATFORM_URL}
+              href={platformUrlWithCta('navbar_mobile_prova_14_giorni')}
               onClick={() => { setMenuOpen(false); trackCta('navbar_mobile'); }}
               className="mt-2 inline-flex min-h-12 w-[min(100%-3rem,22rem)] items-center justify-center rounded-xl border border-white/30 bg-transparent px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
               data-testid="btn-mobile-menu-trial"
