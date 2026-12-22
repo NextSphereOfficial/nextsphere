@@ -187,10 +187,10 @@ export default function Home() {
         />
 
         <motion.div
-          className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10 w-full pt-20 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
+          className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10 w-full pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pt-24 lg:pb-14"
           style={{ y: heroContentY }}
         >
-          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
+          <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-10">
             <div className="max-w-2xl mx-auto text-center lg:mx-0 lg:text-left">
               <motion.h1
                 initial="hidden" animate="visible" variants={fadeUp}

@@ -1,35 +1,32 @@
-/* Hero animated chat phone — pure CSS motion, respects prefers-reduced-motion */
+/* Hero animated chat phone (desktop) & frameless bubbles (mobile) — pure CSS motion */
 
 .ns-hero-phone-wrap {
-  width: 100%;
-  max-width: 318px;
+  width: 280px;
   margin-inline: auto;
-}
-
-.ns-hero-phone-frame {
-  position: relative;
-  border-radius: 34px;
-  padding: 10px;
-  background: linear-gradient(155deg, #2a231d 0%, #14110e 52%, #1d1712 100%);
-  border: 1px solid rgba(222, 182, 125, 0.3);
-  box-shadow:
-    0 26px 60px rgba(8, 6, 4, 0.58),
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-    0 0 42px rgba(222, 182, 125, 0.14);
 }
 
 @media (min-width: 1024px) {
   .ns-hero-phone-wrap {
-    max-width: 340px;
     margin-inline: 0;
     margin-left: auto;
   }
+}
 
-  .ns-hero-phone-frame {
-    transform: rotate(2.4deg);
-    animation: nsHeroPhoneFloat 9s ease-in-out infinite;
-    will-change: transform;
-  }
+.ns-hero-phone-frame {
+  position: relative;
+  width: 280px;
+  height: 570px;
+  border-radius: 38px;
+  padding: 7px;
+  background: linear-gradient(155deg, #2d2620 0%, #171310 55%, #231d18 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 56px rgba(8, 6, 4, 0.44),
+    0 8px 20px rgba(8, 6, 4, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  transform: rotate(2.4deg);
+  animation: nsHeroPhoneFloat 9s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes nsHeroPhoneFloat {
@@ -38,25 +35,29 @@
     transform: rotate(2.4deg) translateY(0px);
   }
   50% {
-    transform: rotate(1.7deg) translateY(-6px);
+    transform: rotate(1.8deg) translateY(-5px);
   }
 }
 
 .ns-hero-phone-screen {
-  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
   overflow: hidden;
-  background: linear-gradient(180deg, #1b1612 0%, #14110e 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: #fbf9f5;
+  border: 1px solid rgba(28, 24, 20, 0.08);
 }
 
 .ns-hero-chat-bubble {
-  animation: nsHeroBubbleIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: nsHeroBubbleIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes nsHeroBubbleIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(7px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -68,9 +69,9 @@
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background-color: #deb67d;
+  background-color: #b78e52;
   opacity: 0.45;
-  animation: nsHeroDotPulse 1.1s ease-in-out infinite;
+  animation: nsHeroDotPulse 1.05s ease-in-out infinite;
 }
 
 .ns-hero-typing-dot:nth-child(2) {
