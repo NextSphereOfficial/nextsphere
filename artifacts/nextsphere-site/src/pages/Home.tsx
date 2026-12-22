@@ -12,6 +12,7 @@ import { trackAnalyticsEvent, trackCta, trackDemoOpen } from '../lib/trackCta';
 import { hasAnalyticsConsent } from '../lib/analyticsConsent';
 import DemoTeaser from '../components/DemoTeaser';
 import DemoOverlay from '../components/DemoOverlay';
+import HeroChatPhone from '../components/HeroChatPhone';
 import { HomePricingOffer } from '../components/PricingOffer';
 import { track } from '@vercel/analytics';
 import { useAssistedSetup } from '../assisted-setup/AssistedSetupContext';
@@ -186,56 +187,62 @@ export default function Home() {
         />
 
         <motion.div
-          className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10 w-full pt-24 pb-24 sm:pt-36 sm:pb-24"
+          className="max-w-7xl mx-auto px-5 sm:px-6 relative z-10 w-full pt-20 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
           style={{ y: heroContentY }}
         >
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.h1
-              initial="hidden" animate="visible" variants={fadeUp}
-              className="text-[28px] sm:text-5xl md:text-6xl font-bold text-white mb-4 sm:mb-6 leading-[1.12] tracking-tight"
-            >
-              <span className="text-primary relative inline-block">
-                {titlePrefix}
-                <span
-                  aria-hidden
-                  className="absolute -bottom-1 left-0 right-0 h-[3px] rounded-full bg-primary/40 blur-[4px]"
-                />
-              </span>{' '}
-              {titleRest}
-            </motion.h1>
-
-            <motion.p
-              initial="hidden" animate="visible" variants={fadeUp}
-              className="text-[15px] sm:text-xl text-white/90 mb-4 sm:mb-5 max-w-2xl mx-auto leading-relaxed [text-shadow:0_1px_18px_rgba(25,18,13,0.72)]"
-            >
-              {t('hero.subtitle')}
-            </motion.p>
-            <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#f0d3a6] [text-shadow:0_1px_16px_rgba(25,18,13,0.8)]">{t('hero.boundary')}</p>
-
-            <motion.div
-              initial="hidden" animate="visible" variants={fadeUp}
-              className="flex flex-col sm:flex-row gap-3 justify-center"
-            >
-              <button
-                type="button"
-                className="inline-flex items-center justify-center px-7 py-3.5 sm:py-4 bg-primary text-primary-foreground text-base font-semibold rounded-xl hover:bg-primary/90 transition-all hover:scale-[1.02] shadow-[0_0_48px_rgba(222,182,125,0.35)]"
-                data-testid="hero-cta-assisted-setup"
-                onClick={(event) => openSetup('hero', event.currentTarget)}
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
+            <div className="max-w-2xl mx-auto text-center lg:mx-0 lg:text-left">
+              <motion.h1
+                initial="hidden" animate="visible" variants={fadeUp}
+                className="text-[26px] sm:text-5xl lg:text-[54px] font-bold text-white mb-3.5 sm:mb-5 leading-[1.12] tracking-tight"
               >
-                {assistedSetupCopy[lang].button}
-              </button>
-              <a
-                href={platformUrlWithCta('hero_prova_14_giorni')}
-                className="inline-flex items-center justify-center px-7 py-3.5 sm:py-4 bg-[#241b15]/45 backdrop-blur-sm text-white border border-white/35 text-base font-semibold rounded-xl hover:bg-[#241b15]/65 transition-all"
-                data-testid="hero-cta-trial"
-                onClick={() => trackCta('hero_primary')}
+                <span className="text-primary relative inline-block">
+                  {titlePrefix}
+                  <span
+                    aria-hidden
+                    className="absolute -bottom-1 left-0 right-0 h-[3px] rounded-full bg-primary/40 blur-[4px]"
+                  />
+                </span>{' '}
+                {titleRest}
+              </motion.h1>
+
+              <motion.p
+                initial="hidden" animate="visible" variants={fadeUp}
+                className="text-[14.5px] sm:text-lg lg:text-xl text-white/90 mb-3 sm:mb-4 max-w-2xl mx-auto lg:mx-0 leading-relaxed [text-shadow:0_1px_18px_rgba(25,18,13,0.72)]"
               >
-                {t('hero.cta.selfTrial')}
-              </a>
-            </motion.div>
-            <p className="mx-auto mt-3.5 max-w-2xl text-xs leading-5 text-white/80 [text-shadow:0_1px_12px_rgba(25,18,13,0.8)]">
-              {t('offer.founders.trialNote')}
-            </p>
+                {t('hero.subtitle')}
+              </motion.p>
+              <p className="mx-auto lg:mx-0 mb-5 sm:mb-7 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#f0d3a6] [text-shadow:0_1px_16px_rgba(25,18,13,0.8)]">{t('hero.boundary')}</p>
+
+              <motion.div
+                initial="hidden" animate="visible" variants={fadeUp}
+                className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center lg:justify-start"
+              >
+                <button
+                  type="button"
+                  className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-4 bg-primary text-primary-foreground text-[15px] sm:text-base font-semibold rounded-xl hover:bg-primary/90 transition-all hover:scale-[1.02] shadow-[0_0_48px_rgba(222,182,125,0.35)]"
+                  data-testid="hero-cta-assisted-setup"
+                  onClick={(event) => openSetup('hero', event.currentTarget)}
+                >
+                  {assistedSetupCopy[lang].button}
+                </button>
+                <a
+                  href={platformUrlWithCta('hero_prova_14_giorni')}
+                  className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-4 bg-[#241b15]/45 backdrop-blur-sm text-white border border-white/35 text-[15px] sm:text-base font-semibold rounded-xl hover:bg-[#241b15]/65 transition-all"
+                  data-testid="hero-cta-trial"
+                  onClick={() => trackCta('hero_primary')}
+                >
+                  {t('hero.cta.selfTrial')}
+                </a>
+              </motion.div>
+              <p className="mx-auto lg:mx-0 mt-3 max-w-2xl text-xs leading-5 text-white/80 [text-shadow:0_1px_12px_rgba(25,18,13,0.8)]">
+                {t('offer.founders.trialNote')}
+              </p>
+            </div>
+
+            <div className="flex justify-center lg:justify-end">
+              <HeroChatPhone lang={lang} />
+            </div>
           </div>
         </motion.div>
 
