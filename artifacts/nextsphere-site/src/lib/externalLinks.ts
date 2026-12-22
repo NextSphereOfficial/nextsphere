@@ -1,4 +1,4 @@
-export const PLATFORM_URL = 'https://app.nextsphere.it/';
+export const PLATFORM_URL = 'https://app.nextsphere.it/register';
 
 /**
  * Restituisce l'URL della piattaforma con parametri UTM leggibili per distinguere

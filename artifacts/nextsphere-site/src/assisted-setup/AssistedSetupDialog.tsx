@@ -138,9 +138,10 @@ export default function AssistedSetupDialog({ open, onOpenChange, returnFocus }:
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         hideClose
+        overlayClassName="z-[109] bg-black/80"
         onCloseAutoFocus={(event) => { event.preventDefault(); returnFocus(); }}
         data-testid="assisted-setup-dialog"
-        className="assisted-setup-dialog w-[calc(100vw-2rem)] max-w-lg max-h-[88dvh] overflow-y-auto rounded-2xl border border-[#e8dfd1] bg-[#fbf9f5] p-5 text-[#26231f] shadow-2xl sm:p-7"
+        className="assisted-setup-dialog z-[110] w-[calc(100vw-2rem)] max-w-lg max-h-[88dvh] overflow-y-auto rounded-2xl border border-[#e8dfd1] bg-[#fbf9f5] p-5 text-[#26231f] shadow-2xl sm:p-7"
       >
         <div className="flex items-start justify-between gap-4">
           <div>

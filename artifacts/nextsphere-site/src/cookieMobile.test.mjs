@@ -31,11 +31,20 @@ test('compact controls and text rules never apply to expanded preferences', () =
 
 test('intro footer and its native scrollbar wrappers reserve the button row', () => {
   const footer = rules.find((rule) => rule.selector.endsWith('#CybotCookiebotDialogFooter'));
-  assert.match(footer?.declarations ?? '', /min-height:\s*58px\s*!important/);
+  assert.match(footer?.declarations ?? '', /min-height:\s*48px\s*!important/);
   const wrappers = rules.find((rule) =>
     rule.selector.includes('#CybotCookiebotDialogFooter .CybotCookiebotScrollArea'));
-  assert.match(wrappers?.declarations ?? '', /min-height:\s*42px\s*!important/);
+  assert.match(wrappers?.declarations ?? '', /min-height:\s*38px\s*!important/);
   assert.match(wrappers?.declarations ?? '', /flex:\s*0 0 auto\s*!important/);
+});
+
+test('decline and accept buttons share equal prominence styling', () => {
+  const equalRule = rules.find((rule) =>
+    rule.selector.includes('#CybotCookiebotDialogBodyButtonDecline')
+    && rule.selector.includes('#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll'));
+  assert.ok(equalRule);
+  assert.match(equalRule.declarations, /font-weight:\s*600\s*!important/);
+  assert.match(equalRule.declarations, /opacity:\s*1\s*!important/);
 });
 
 test('the complete notice remains readable through the introductory scroller', () => {

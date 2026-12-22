@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dial
 import DemoVideo from './DemoVideo';
 import { DemoWatchSession } from '../lib/demoWatchSession';
 import { useTranslation } from '../hooks/useTranslation';
-import { PLATFORM_URL } from '../lib/externalLinks';
+import { platformUrlWithCta } from '../lib/externalLinks';
 import { trackCta } from '../lib/trackCta';
 import { useAssistedSetup } from '../assisted-setup/AssistedSetupContext';
 import { assistedSetupCopy } from '../assisted-setup/copy';
@@ -93,7 +93,7 @@ export default function DemoOverlay({ open, onOpenChange, triggerRef }: Props) {
               {assistedSetupCopy[lang].button}
             </button>
             <a
-              href={PLATFORM_URL}
+              href={platformUrlWithCta('demo_prova_14_giorni')}
               onClick={() => trackCta('demo')}
               data-testid="demo-cta"
               className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/30 bg-transparent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"

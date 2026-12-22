@@ -43,7 +43,6 @@ export function Footer() {
               <h4 className="font-heading font-semibold text-white mb-6">{t('footer.nav.product')}</h4>
               <ul className="space-y-4 text-sm text-gray-400">
                 <li><a href="/#how-it-works" className="hover:text-primary transition-colors">{t('footer.nav.howItWorks')}</a></li>
-                <li><a href="/#features" className="hover:text-primary transition-colors">{t('footer.nav.features')}</a></li>
                 <li>
                   <Link href="/pricing" onClick={scrollToPageTop} className="hover:text-primary transition-colors">
                     {t('footer.nav.pricingPage')}

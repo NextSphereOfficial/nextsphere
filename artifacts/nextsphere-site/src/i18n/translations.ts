@@ -72,6 +72,7 @@ export const translations = {
     'about.p13': 'That is what I would like to offer other hosts, too:',
     'about.p14': 'The chance to welcome guests with care, without always being on the phone.',
     'hero.cta.primary': 'Try 14 days free',
+    'hero.cta.selfTrial': 'Try it yourself for 14 days',
     'hero.cta.secondary': 'How it works',
     'hero.cta.demo': 'Watch the demo',
     'demo.close': 'Close demo',
@@ -273,8 +274,8 @@ export const translations = {
     'pricing.page.cta.subtitle': 'No credit card. No commitment. Just happier guests.',
 
     // Contact page
-    'contact.badge': 'Let’s talk about your property',
-    'contact.title': 'Get a custom quote.',
+    'contact.badge': 'Contact',
+    'contact.title': 'Let’s talk about your property.',
     'contact.subtitle': 'Tell us about your properties and how you welcome your guests. We’ll help you find the right NextSphere setup.',
     'contact.emailLabel': 'Prefer email?',
     'contact.emailText': 'Write to us directly at',
@@ -530,7 +531,7 @@ export const translations = {
     'meta.legalNotes.description': 'Informazioni legali e societarie di NextSphere.',
     'meta.legalHub.title': 'Documenti legali | NextSphere',
     'meta.legalHub.description': 'Consulta i documenti legali e i riferimenti societari di NextSphere.',
-    'meta.contact.title': 'Contatta NextSphere | Richiedi un preventivo personalizzato',
+    'meta.contact.title': 'Contatti | Parliamo della tua struttura — NextSphere',
     'meta.contact.description': 'Raccontaci della tua struttura e ricevi un preventivo NextSphere su misura per B&B, case vacanze e appartamenti.',
 
     // Navbar
@@ -580,6 +581,7 @@ export const translations = {
     'about.p13': 'È questo che vorrei offrire anche agli altri host:',
     'about.p14': 'La possibilità di accogliere con cura, senza dover essere sempre al telefono.',
     'hero.cta.primary': 'Prova 14 giorni gratis',
+    'hero.cta.selfTrial': 'Provalo da solo per 14 giorni',
     'hero.cta.secondary': 'Come funziona',
     'hero.cta.demo': 'Guarda la demo',
     'demo.close': 'Chiudi la demo',
@@ -781,8 +783,8 @@ export const translations = {
     'pricing.page.cta.subtitle': 'Nessuna carta di credito. Nessun vincolo. Solo ospiti più soddisfatti.',
 
     // Pagina Contatti
-    'contact.badge': 'Parliamo della tua struttura',
-    'contact.title': 'Richiedi un preventivo su misura.',
+    'contact.badge': 'Contatti',
+    'contact.title': 'Parliamo della tua struttura.',
     'contact.subtitle': 'Raccontaci delle tue strutture e di come accogli i tuoi ospiti. Ti aiuteremo a trovare la configurazione NextSphere più adatta.',
     'contact.emailLabel': 'Preferisci scriverci?',
     'contact.emailText': 'Mandaci una mail direttamente a',

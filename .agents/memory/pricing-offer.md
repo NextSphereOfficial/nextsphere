@@ -9,7 +9,7 @@ Use the Founders offer wording:
 - “Prezzo fondatori: 6,49 € al mese a struttura, bloccato per sempre”
 - “Solo per le prime 20 strutture e fino al 31 gennaio 2027. Poi il prezzo sarà 8,99 € al mese.”
 - “Prova gratuita di 14 giorni, senza carta.”
-- Manual spots counter: “Posti fondatori rimasti: [N] su 20” backed by a single manual config constant (never random or auto-decrementing).
+- Do not display a “Posti fondatori rimasti: 20 su 20” spots counter.
 - For 5+ properties: “Da 5 strutture in su: scrivici per il prezzo.” (do not list volume prices).
 - State that properties can be paused during months without guests without paying.
 

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { platformUrlWithUtms } from '../../artifacts/nextsphere-site/src/lib/platformAttribution.ts';
+import { PLATFORM_URL, platformUrlWithCta } from '../../artifacts/nextsphere-site/src/lib/externalLinks.ts';
 import { trackConversionEvent, ctaPosition } from '../../artifacts/nextsphere-site/src/lib/conversionEvents.ts';
 import { isValidSetupContact, setupIdempotencyKey, setupMail } from '../../artifacts/api-server/src/lib/setupLead.ts';
 import { SubmitSetupLeadBody } from '../../lib/api-zod/src/generated/api.ts';
@@ -32,14 +33,19 @@ test('every CTA location maps to the agreed four positions', () => {
   ]) assert.equal(ctaPosition(location), position);
 });
 
-test('platform links retain UTM fields without leaking arbitrary query parameters', () => {
+test('platform links point to /register and retain UTM fields without leaking arbitrary query parameters', () => {
+  assert.equal(PLATFORM_URL, 'https://app.nextsphere.it/register');
+  const ctaUrl = new URL(platformUrlWithCta('hero_prova_14_giorni'));
+  assert.equal(ctaUrl.origin + ctaUrl.pathname, 'https://app.nextsphere.it/register');
+  assert.equal(ctaUrl.searchParams.get('utm_content'), 'hero_prova_14_giorni');
   const result = new URL(platformUrlWithUtms(
-    'https://app.nextsphere.it/?existing=1',
+    ctaUrl.toString(),
     '?utm_source=instagram&utm_campaign=Ospiti%20felici&utm_medium=paid_social&utm_content=video&email=private@example.com&fbclid=123',
   ));
+  assert.equal(result.origin + result.pathname, 'https://app.nextsphere.it/register');
   assert.equal(result.searchParams.get('utm_source'), 'instagram');
   assert.equal(result.searchParams.get('utm_campaign'), 'Ospiti felici');
-  assert.equal(result.searchParams.get('existing'), '1');
+  assert.equal(result.searchParams.get('utm_content'), 'video');
   assert.equal(result.searchParams.has('email'), false);
   assert.equal(result.searchParams.has('fbclid'), false);
   assert.equal(platformUrlWithUtms('https://www.nextsphere.it/privacy-policy', '?utm_source=instagram'),

@@ -3,19 +3,15 @@ import { platformUrlWithCta } from '../lib/externalLinks';
 import { trackCta } from '../lib/trackCta';
 import { useAssistedSetup } from '../assisted-setup/AssistedSetupContext';
 import { assistedSetupCopy } from '../assisted-setup/copy';
-import { FOUNDERS_SPOTS_REMAINING, FOUNDERS_SPOTS_TOTAL } from '../config/offerConfig';
 import './pricing-offer.css';
 
 function Price({ centered = false }: { centered?: boolean }) {
-  const { t, lang } = useTranslation();
-  const spotsLabel = lang === 'it'
-    ? `Posti fondatori rimasti: ${FOUNDERS_SPOTS_REMAINING} su ${FOUNDERS_SPOTS_TOTAL}`
-    : `Founder spots left: ${FOUNDERS_SPOTS_REMAINING} of ${FOUNDERS_SPOTS_TOTAL}`;
+  const { t } = useTranslation();
   return (
     <>
-      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#deb67d]/35 bg-[#deb67d]/[.11] px-3.5 py-1.5 text-[11px] font-semibold tracking-[.04em] text-[#f2d6ad]" data-testid="founders-spots-counter">
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#deb67d]/35 bg-[#deb67d]/[.11] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-[#f2d6ad]">
         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#deb67d]" />
-        {spotsLabel}
+        {t('offer.limited')}
       </div>
       <h3 className={`font-heading text-[24px] font-bold leading-[1.2] tracking-[-.025em] text-[#f2d6ad] sm:text-[28px] ${centered ? 'mx-auto max-w-md' : 'max-w-md'}`}>
         {t('offer.founders.title')}
