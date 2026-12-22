@@ -25,18 +25,6 @@
     0 8px 20px rgba(8, 6, 4, 0.25),
     0 0 0 1px rgba(255, 255, 255, 0.06) inset;
   transform: rotate(2.4deg);
-  animation: nsHeroPhoneFloat 9s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes nsHeroPhoneFloat {
-  0%,
-  100% {
-    transform: rotate(2.4deg) translateY(0px);
-  }
-  50% {
-    transform: rotate(1.8deg) translateY(-5px);
-  }
 }
 
 .ns-hero-phone-screen {

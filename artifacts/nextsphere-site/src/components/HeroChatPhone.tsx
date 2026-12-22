@@ -17,6 +17,7 @@ const CHAT_COPY: Record<
     footnote: string;
     typingLabel: string;
     headerSubtitle: string;
+    inputPlaceholder: string;
   }
 > = {
   it: {
@@ -28,6 +29,7 @@ const CHAT_COPY: Record<
     footnote: 'Esempio illustrativo',
     typingLabel: 'NextSphere sta scrivendo',
     headerSubtitle: 'Concierge AI · 24/7',
+    inputPlaceholder: 'Scrivi un messaggio…',
   },
   en: {
     regionLabel: 'Example conversation with a guest',
@@ -38,6 +40,7 @@ const CHAT_COPY: Record<
     footnote: 'Illustrative example',
     typingLabel: 'NextSphere is typing',
     headerSubtitle: 'AI Concierge · 24/7',
+    inputPlaceholder: 'Write a message…',
   },
 };
 
@@ -140,12 +143,12 @@ export default function HeroChatPhone({ lang }: HeroChatPhoneProps) {
             </div>
 
             {/* Chat conversation — 2 exchanges, one message at a time */}
-            <div className="flex flex-1 flex-col gap-2.5 px-3 py-3.5 text-left">
+            <div className="flex flex-1 flex-col justify-start gap-5 px-3.5 py-5 text-left">
               {phase >= 1 && (
                 <div className="flex justify-end">
                   <div
                     data-testid="hero-chat-guest-1"
-                    className="ns-hero-chat-bubble max-w-[88%] rounded-2xl rounded-br-sm border border-[#e5cda4] bg-[#f4e5ca] px-3 py-2 shadow-[0_1px_2px_rgba(24,20,16,0.04)]"
+                    className="ns-hero-chat-bubble max-w-[88%] rounded-2xl rounded-br-sm border border-[#e5cda4] bg-[#f4e5ca] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(24,20,16,0.04)]"
                   >
                     <p className="text-[12.5px] font-semibold leading-snug text-[#1c1814]">
                       Wo kann ich parken?
@@ -163,7 +166,7 @@ export default function HeroChatPhone({ lang }: HeroChatPhoneProps) {
                 <div className="flex justify-start">
                   <div
                     data-testid="hero-chat-reply-1"
-                    className="ns-hero-chat-bubble max-w-[88%] rounded-2xl rounded-bl-sm border border-[#e5ded2] bg-white px-3 py-2 shadow-[0_1px_2px_rgba(24,20,16,0.05)]"
+                    className="ns-hero-chat-bubble max-w-[88%] rounded-2xl rounded-bl-sm border border-[#e5ded2] bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(24,20,16,0.05)]"
                   >
                     <p className="text-[12.5px] font-medium leading-snug text-[#1c1814]">
                       Direkt vor dem Haus, kostenlos.
@@ -179,7 +182,7 @@ export default function HeroChatPhone({ lang }: HeroChatPhoneProps) {
                 <div className="flex justify-end">
                   <div
                     data-testid="hero-chat-guest-2"
-                    className="ns-hero-chat-bubble max-w-[88%] rounded-2xl rounded-br-sm border border-[#e5cda4] bg-[#f4e5ca] px-3 py-2 shadow-[0_1px_2px_rgba(24,20,16,0.04)]"
+                    className="ns-hero-chat-bubble max-w-[88%] rounded-2xl rounded-br-sm border border-[#e5cda4] bg-[#f4e5ca] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(24,20,16,0.04)]"
                   >
                     <p className="text-[12.5px] font-semibold leading-snug text-[#1c1814]">
                       Bis wann ist der Check-out?
@@ -197,7 +200,7 @@ export default function HeroChatPhone({ lang }: HeroChatPhoneProps) {
                 <div className="flex justify-start">
                   <div
                     data-testid="hero-chat-reply-2"
-                    className="ns-hero-chat-bubble max-w-[88%] rounded-2xl rounded-bl-sm border border-[#e5ded2] bg-white px-3 py-2 shadow-[0_1px_2px_rgba(24,20,16,0.05)]"
+                    className="ns-hero-chat-bubble max-w-[88%] rounded-2xl rounded-bl-sm border border-[#e5ded2] bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(24,20,16,0.05)]"
                   >
                     <p className="text-[12.5px] font-medium leading-snug text-[#1c1814]">
                       Bis 10 Uhr. Gute Nacht!
@@ -210,9 +213,30 @@ export default function HeroChatPhone({ lang }: HeroChatPhoneProps) {
               )}
             </div>
 
-            {/* Subtle home bar */}
-            <div className="flex justify-center pb-2.5 pt-1" aria-hidden="true">
-              <span className="h-1 w-24 rounded-full bg-[#1c1814]/20" />
+            {/* Decorative fake composer bar */}
+            <div
+              aria-hidden="true"
+              className="border-t border-[#ebe4d8] bg-[#f7f3ec] px-3 pt-2.5 pb-2"
+            >
+              <div className="flex items-center justify-between gap-2 rounded-full border border-[#e3dacb] bg-white px-3 py-1.5">
+                <span className="text-[11.5px] text-[#8d8479] select-none">
+                  {copy.inputPlaceholder}
+                </span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#deb67d] text-[#1c1814]">
+                  <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <div className="mt-2.5 flex justify-center">
+                <span className="h-1 w-24 rounded-full bg-[#1c1814]/20" />
+              </div>
             </div>
           </div>
         </div>

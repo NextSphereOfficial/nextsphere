@@ -174,16 +174,12 @@ export default function Home() {
           style={{ y: orb1Y, background: 'radial-gradient(ellipse 58% 57% at 50% 46%, rgba(24,17,12,0.40) 0%, rgba(24,17,12,0.17) 53%, transparent 100%)' }}
         />
         <motion.div
-          className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full blur-[130px] pointer-events-none"
+          className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full blur-[130px] pointer-events-none opacity-70"
           style={{ y: orb1Y, background: 'radial-gradient(circle, rgba(222,182,125,0.17) 0%, transparent 70%)' }}
-          animate={{ scale: [1, 1.12, 1], opacity: [0.6, 0.85, 0.6] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute bottom-0 left-1/4 w-[700px] h-[450px] rounded-full blur-[110px] pointer-events-none"
+          className="absolute bottom-0 left-1/4 w-[700px] h-[450px] rounded-full blur-[110px] pointer-events-none opacity-60"
           style={{ y: orb2Y, background: 'radial-gradient(circle, rgba(180,120,60,0.14) 0%, transparent 70%)' }}
-          animate={{ scale: [1, 1.08, 1], opacity: [0.5, 0.7, 0.5] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
         />
 
         <motion.div
@@ -192,10 +188,7 @@ export default function Home() {
         >
           <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-10">
             <div className="max-w-2xl mx-auto text-center lg:mx-0 lg:text-left">
-              <motion.h1
-                initial="hidden" animate="visible" variants={fadeUp}
-                className="text-[26px] sm:text-5xl lg:text-[54px] font-bold text-white mb-3.5 sm:mb-5 leading-[1.12] tracking-tight"
-              >
+              <h1 className="text-[26px] sm:text-5xl lg:text-[54px] font-bold text-white mb-3.5 sm:mb-5 leading-[1.12] tracking-tight">
                 <span className="text-primary relative inline-block">
                   {titlePrefix}
                   <span
@@ -204,23 +197,17 @@ export default function Home() {
                   />
                 </span>{' '}
                 {titleRest}
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial="hidden" animate="visible" variants={fadeUp}
-                className="text-[14.5px] sm:text-lg lg:text-xl text-white/90 mb-3 sm:mb-4 max-w-2xl mx-auto lg:mx-0 leading-relaxed [text-shadow:0_1px_18px_rgba(25,18,13,0.72)]"
-              >
+              <p className="text-[14.5px] sm:text-lg lg:text-xl text-white/90 mb-3 sm:mb-4 max-w-2xl mx-auto lg:mx-0 leading-relaxed [text-shadow:0_1px_18px_rgba(25,18,13,0.72)]">
                 {t('hero.subtitle')}
-              </motion.p>
+              </p>
               <p className="mx-auto lg:mx-0 mb-5 sm:mb-7 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#f0d3a6] [text-shadow:0_1px_16px_rgba(25,18,13,0.8)]">{t('hero.boundary')}</p>
 
-              <motion.div
-                initial="hidden" animate="visible" variants={fadeUp}
-                className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center lg:justify-start"
-              >
+              <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center lg:justify-start">
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-4 bg-primary text-primary-foreground text-[15px] sm:text-base font-semibold rounded-xl hover:bg-primary/90 transition-all hover:scale-[1.02] shadow-[0_0_48px_rgba(222,182,125,0.35)]"
+                  className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-4 bg-primary text-primary-foreground text-[15px] sm:text-base font-semibold rounded-xl hover:bg-primary/90 transition-colors shadow-[0_0_48px_rgba(222,182,125,0.35)]"
                   data-testid="hero-cta-assisted-setup"
                   onClick={(event) => openSetup('hero', event.currentTarget)}
                 >
@@ -228,13 +215,13 @@ export default function Home() {
                 </button>
                 <a
                   href={platformUrlWithCta('hero_prova_14_giorni')}
-                  className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-4 bg-[#241b15]/45 backdrop-blur-sm text-white border border-white/35 text-[15px] sm:text-base font-semibold rounded-xl hover:bg-[#241b15]/65 transition-all"
+                  className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-4 bg-[#241b15]/45 backdrop-blur-sm text-white border border-white/35 text-[15px] sm:text-base font-semibold rounded-xl hover:bg-[#241b15]/65 transition-colors"
                   data-testid="hero-cta-trial"
                   onClick={() => trackCta('hero_primary')}
                 >
                   {t('hero.cta.selfTrial')}
                 </a>
-              </motion.div>
+              </div>
               <p className="mx-auto lg:mx-0 mt-3 max-w-2xl text-xs leading-5 text-white/80 [text-shadow:0_1px_12px_rgba(25,18,13,0.8)]">
                 {t('offer.founders.trialNote')}
               </p>

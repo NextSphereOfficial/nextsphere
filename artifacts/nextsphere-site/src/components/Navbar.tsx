@@ -90,7 +90,7 @@ export function Navbar() {
             onClick={() => setMenuOpen(false)}
             data-testid="navbar-logo"
           >
-            <img src={logoSrc} alt="NextSphere" className="h-8 lg:h-9 w-auto object-contain" />
+            <img src={logoSrc} alt="NextSphere" className="w-[100px] lg:w-[120px] h-auto object-contain" />
           </Link>
 
           {/* ── Always-visible desktop nav links (1024px+) ── */}
